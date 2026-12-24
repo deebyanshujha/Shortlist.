@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+private/
+test-results/
+playwright-report/
+*.zip
+__pycache__/
+
+.ruff_cache/
+*-progress.json

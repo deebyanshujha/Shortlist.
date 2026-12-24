@@ -1,0 +1,91 @@
+{
+  "companies": {
+    "url": "https://www.kaggle.com/datasets/yekahaaagayeham/leet-code-companies-wise-question",
+    "license": "CC0-1.0",
+    "date": "2025-12-15",
+    "sha256": "eeb02e441a3e8b13feb04dd6c426e30775eac830c2c00dab74fc711243ee5a14",
+    "version": 1,
+    "author": "Aman Anand"
+  },
+  "metadata": {
+    "url": "https://www.kaggle.com/datasets/krishnayadav456wrsty/leetcode-3-9k-problems",
+    "license": "MIT",
+    "date": "2026-06-28",
+    "sha256": "ff3605f4db02d1b92a6e19134b197616f7b7e160ca38e08933cc8057aab7bde5",
+    "version": 3,
+    "author": "Krishna Yadu"
+  },
+  "history": {
+    "url": "https://github.com/hxu296/leetcode-company-wise-problems-2022",
+    "license": "MIT",
+    "date": "2022-05",
+    "revision": "33f44cb62594b13f7b3e0ec12e8f811b40fddd0d",
+    "sha256": "6c504c9a8eba15d21ef53e1998c0276c0c2b63ea4f6288291e045ee2f873fe75"
+  },
+  "ids": {
+    "url": "https://github.com/doocs/leetcode",
+    "date": "2026-12-24",
+    "revision": "93c00af89a95735f373f51f12c86e0469c9cc255",
+    "license": "CC-BY-SA-4.0"
+  },
+  "snapshot": {
+    "url": "https://github.com/keshavjha005/leetcode-companywise-interview-questions",
+    "revision": "5de3b18895b4d7a3adacfadbd62060853baf3a39",
+    "date": "2026-07-12",
+    "license": "MIT"
+  },
+  "practice": {
+    "url": "https://github.com/fridaydotnew/Company-Wise-DSA-Sheets",
+    "revision": "dbcd5f1ad60ca38cfc52d53babe651f5e0f1935c",
+    "date": "2025-11-25",
+    "license": "MIT"
+  },
+  "assessment": {
+    "url": "https://github.com/khurdiaakshat123/company_pyqs",
+    "revision": "8df15a81aa9347e7765ee7d0d7cf05191c17019d",
+    "date": "2026-10-24",
+    "license": "MIT"
+  },
+  "cross": {
+    "url": "https://github.com/callmenixsh/crossDSA",
+    "revision": "6adc8451b180c88337dc6c75f001d979ae795d30",
+    "date": "2026-10-11",
+    "license": "MIT"
+  },
+  "ib": {
+    "url": "https://github.com/alexprut/InterviewBit",
+    "revision": "b2af9e66f33a33eb9042759acdd65e15f9eb0720",
+    "date": "2020-09-27",
+    "license": "MIT"
+  },
+  "ib2": {
+    "url": "https://github.com/SKantar/InterviewBit",
+    "revision": "1058050ae8d932443360fe06eb487f6ec1b0f014",
+    "date": "2020-02-12",
+    "license": "MIT"
+  },
+  "hr": {
+    "url": "https://github.com/yznpku/HackerRank",
+    "revision": "74918aa46144150f4da0986c27d6762afe7c4ef3",
+    "date": "2017-04-03",
+    "license": "MIT"
+  },
+  "kit": {
+    "url": "https://github.com/anishLearnsToCode/hackerrank-interview-preparation-kit",
+    "revision": "9d31eefe336e6dbef104ae78f06dd46686c28f84",
+    "date": "2021-01-19",
+    "license": "MIT"
+  },
+  "legacy": {
+    "url": "https://www.kaggle.com/datasets/gzipchrist/leetcode-problem-dataset",
+    "license": "MIT",
+    "date": "2021-04",
+    "version": 1,
+    "sha256": "aa33fb7ccea56b17de081e7fa95991a8c4a18f16886a9caa4d9c83e8d18d6935"
+  },
+  "campus": {
+    "url": "https://www.geeksforgeeks.org/interview-experiences/",
+    "date": "2025-07-23",
+    "license": "Individually referenced public reports"
+  }
+}

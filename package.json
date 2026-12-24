@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@tanstack/react-table": "^8.21.3",
+    "lucide-react": "^1.96.0",
+    "minisearch": "^7.3.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "name": "shortlist",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5194",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "data": "py scripts/ingest.py",
+    "validate": "py scripts/validate.py"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}
