@@ -6,8 +6,11 @@ export type Company = {
   total: number
   levels: number[]
   logo: boolean
-  internships?:boolean
-  hasOA?:boolean
+  internships?: boolean
+  hasOA?: boolean
+  campus?: boolean
+  grad?: boolean
+  dated?: number
   sources: string[]
 }
 export type Index = { companies: Company[]; total: number; sources: Record<string, string> }
@@ -18,19 +21,33 @@ export type Question = {
   id: string
   topics: string[]
   difficulty: string
-  versions?: {url:string;title:string}[]
-  origins?:string[]
+  evidence?: (Edge & { employer: string })[]
+  versions?: { url: string; title: string }[]
+  origins?: string[]
   paid: boolean
 }
 export type Edge = {
   q: number
   scores: Record<string, number | null>
-  prior?:number
-  practice?:string
-  intern?:boolean
-  oa?:boolean
-  report?:string
-  imports?:Record<string,Record<string,number|null>>
+  employer?: string
+  prior?: number
+  practice?: string
+  intern?: boolean
+  oa?: boolean
+  report?: string
+  campus?: boolean
+  grad?: boolean
+  latest?: string
+  reports?: {
+    stage: string
+    reported: string
+    event?: string
+    eventMonth?: string
+    match: string
+    url: string
+    employer?: string
+  }[]
+  imports?: Record<string, Record<string, number | null>>
   count?: number
   sources: string[]
 }
@@ -39,11 +56,33 @@ export const empty: Personal = { saved: [], done: [], stars: [], recent: [] }
 export const levels = ['Easy', 'Medium', 'Hard']
 export const fmt = (n: number) => n.toLocaleString('en-US')
 export const path = (c: Company) => '#/companies/' + c.code
-export const norm = (s:string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'')
-export function companyMatches(c:Company,term:string){
- const input=norm(term)
- const aliases:Record<string,string>={facebook:'meta',fb:'meta',jpmc:'jpmorgan',walmart:'walmartlabs',snapchat:'snap',tataconsultancyservices:'tcs',hrt:"hudsonrivertrading",googleinc:'google',booking:'bookingcom'}
- return norm(c.name).includes(input)||c.code.includes(input)||aliases[input]===c.code
+export const norm = (s: string) =>
+  s
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+export function companyMatches(c: Company, term: string) {
+  const input = norm(term)
+  const aliases: Record<string, string> = {
+    metaplatforms: 'meta',
+    tata: 'tcs',
+    jpmorganchase: 'jpmorgan',
+    dshawn: 'deshaw',
+    jpmorganindia: 'jpmorgan',
+    larsentoubroinfotech: 'lti',
+    hcltech: 'hcl',
+    nationalpaymentscorporationofindia: 'npci',
+    facebook: 'meta',
+    fb: 'meta',
+    jpmc: 'jpmorgan',
+    walmart: 'walmartlabs',
+    snapchat: 'snap',
+    tataconsultancyservices: 'tcs',
+    hrt: 'hudsonrivertrading',
+    googleinc: 'google',
+    booking: 'bookingcom',
+  }
+  return norm(c.name).includes(input) || c.code.includes(input) || aliases[input] === c.code
 }
 export const popular = (companies: Company[]) =>
   ['google', 'amazon', 'meta', 'microsoft', 'apple', 'uber', 'netflix', 'airbnb']
@@ -106,18 +145,18 @@ export const sourceLabel = (s: string) =>
   (
     ({
       metadata: 'Problem catalog',
-      snapshot:'Company frequency lists · Keshav Jha',
-      cross:'crossDSA · platform catalog & Code360 tags',
-      legacy:'Archived company tags · Kaggle',
-      practice:'Company-wise DSA Sheets',
-      assessment:'Campus OA guides · practice equivalents',
-      campus:'Campus interview reports',
-      ib:'InterviewBit · Alex Prut',
-      ib2:'InterviewBit · S. Kantar',
-      hr:'HackerRank · FutureCode',
-      kit:'HackerRank · Interview preparation kit',
-      companies:'Company scores · Aman Anand',
-      history:'Company lists · Huan Xu',
+      snapshot: 'Company frequency lists · Keshav Jha',
+      cross: 'crossDSA · platform catalog & Code360 tags',
+      legacy: 'Archived company tags · Kaggle',
+
+      experiences: 'Candidate reports · last published',
+      campus: 'Earlier candidate references',
+      ib: 'InterviewBit · Alex Prut',
+      ib2: 'InterviewBit · S. Kantar',
+      hr: 'HackerRank · FutureCode',
+      kit: 'HackerRank · Interview preparation kit',
+      companies: 'Company scores · Aman Anand',
+      history: 'Company lists · Huan Xu',
       ids: 'Problem IDs',
     }) as Record<string, string>
   )[s] || s

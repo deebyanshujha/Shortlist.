@@ -1,0 +1,68 @@
+{
+  "v1": [
+    486,
+    3977,
+    10418
+  ],
+  "v2": [
+    1771,
+    6664,
+    41386
+  ],
+  "preserved_v1_links": true,
+  "source_memberships": {
+    "cross": 20895,
+    "archived counts": 3853,
+    "old scores": 7715,
+    "snapshot": 17806,
+    "companies": 7715,
+    "history": 3853,
+    "legacy": 4029,
+    "experiences": 36,
+    "campus": 18
+  },
+  "publication_count": 22,
+  "observations": {
+    "named": 34,
+    "equivalent": 6
+  },
+  "by_stage": {
+    "Experienced": 3,
+    "Internship": 17,
+    "Entry level": 2,
+    "New grad": 1,
+    "Internship \u00b7 Campus": 5,
+    "OA": 1,
+    "Internship \u00b7 Campus \u00b7 OA": 5,
+    "Campus \u00b7 OA": 3,
+    "New grad \u00b7 Campus": 2,
+    "Senior": 1
+  },
+  "companies_with_candidate_posts": [
+    "Adobe",
+    "Amazon",
+    "American Express",
+    "Demandbase",
+    "Goldman Sachs",
+    "Google",
+    "Intuit",
+    "Keploy",
+    "Microsoft",
+    "MongoDB",
+    "Navi",
+    "Nebius",
+    "Optimus Solutions",
+    "PhonePe"
+  ],
+  "without_dated_candidate_posts": 1757,
+  "distinct_reported_exercises": 36,
+  "dated_company_links": 36,
+  "new_to_company_since_v1": 22,
+  "platforms": {
+    "leetcode.com": 3977,
+    "www.naukri.com": 3296,
+    "www.interviewbit.com": 153,
+    "www.geeksforgeeks.org": 321,
+    "www.hackerrank.com": 18
+  }
+}

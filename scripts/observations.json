@@ -1,0 +1,302 @@
+[
+  {
+    "company": "Navi",
+    "reported": "2026-12-17",
+    "stage": "New grad · Campus",
+    "questions": [
+      "course-schedule-ii",
+      "minimum-height-trees"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8651119/navi-sde-1-interview-experience-2026-on-cfklv/"
+  },
+  {
+    "company": "Nebius",
+    "reported": "2026-12-10",
+    "stage": "Senior",
+    "questions": [
+      "longest-subarray-of-1s-after-deleting-one-element"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8642261/nebius-senior-software-engineer-london-u-ix8i/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-11-25",
+    "stage": "Internship",
+    "questions": [
+      "search-in-rotated-sorted-array"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8624274/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-11-01",
+    "stage": "Internship",
+    "questions": [
+      "minimum-swaps-to-group-all-1s-together-ii"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8596937/amazon-interview-experience-31-october-2-klm4/",
+    "event": "2026-10-31"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-18",
+    "stage": "Internship",
+    "questions": [
+      "binary-tree-zigzag-level-order-traversal"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8577504/amazon-sde-intern-interview-experience-b-nl6p/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-18",
+    "stage": "Internship",
+    "questions": [
+      "number-of-islands"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8577504/amazon-sde-intern-interview-experience-b-nl6p/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-17",
+    "stage": "Experienced",
+    "questions": [
+      "next-greater-element-i",
+      "search-in-rotated-sorted-array"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8575909/amazon-sde-2-india-oct-2026-dsa-lld-roun-vk9s/",
+    "eventMonth": "2026-10"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-12",
+    "stage": "Entry level",
+    "questions": [
+      "single-element-in-a-sorted-array"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8568929/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-12",
+    "stage": "Entry level",
+    "questions": [
+      "rotting-oranges"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8568929/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-10",
+    "stage": "Internship",
+    "questions": [
+      "minimum-window-substring",
+      "4sum",
+      "maximum-candies-allocated-to-k-children"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8565302/amazon-sde-internship-interview-experien-vzvo/"
+  },
+  {
+    "company": "Optimus Solutions",
+    "reported": "2026-10-02",
+    "stage": "Internship",
+    "questions": [
+      "n-queens",
+      "two-sum",
+      "3sum"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8552042/optimus-solutions-sde-intern-interview-e-lw6c/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-10-01",
+    "stage": "Internship · Campus",
+    "questions": [
+      "tallest-billboard"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8550664/amazon-sde-i-intern-interview-experience-0gxv/",
+    "eventMonth": "2026-09"
+  },
+  {
+    "company": "Goldman Sachs",
+    "reported": "2026-09-26",
+    "stage": "Internship · Campus",
+    "questions": [
+      "trapping-rain-water"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8541496/goldman-sachs-oa-interview-experience-by-btmg/"
+  },
+  {
+    "company": "Goldman Sachs",
+    "reported": "2026-09-26",
+    "stage": "Internship · Campus · OA",
+    "questions": [
+      "longest-palindromic-subsequence"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8541496/goldman-sachs-oa-interview-experience-by-btmg/"
+  },
+  {
+    "company": "Microsoft",
+    "reported": "2026-09-17",
+    "stage": "Internship · Campus · OA",
+    "questions": [
+      "asteroid-collision"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8526095/"
+  },
+  {
+    "company": "Microsoft",
+    "reported": "2026-09-17",
+    "stage": "Internship · Campus",
+    "questions": [
+      "word-search"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8526095/"
+  },
+  {
+    "company": "Amazon",
+    "reported": "2026-09-14",
+    "stage": "New grad",
+    "questions": [
+      "path-sum-ii"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8520348/amazon-sde-1-newgrad-sde-interview-exper-picx/",
+    "eventMonth": "2026-08"
+  },
+  {
+    "company": "Demandbase",
+    "reported": "2026-07-25",
+    "stage": "Internship · Campus",
+    "questions": [
+      "parallel-courses-iii"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8418845/"
+  },
+  {
+    "company": "Intuit",
+    "reported": "2026-09-04",
+    "stage": "Internship · Campus · OA",
+    "questions": [
+      "find-median-from-data-stream",
+      "alien-dictionary",
+      "dungeon-game"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8502025/intuit-swe-intern-2026-oncampus-intervie-keaj/"
+  },
+  {
+    "company": "MongoDB",
+    "reported": "2026-09-03",
+    "stage": "Internship · Campus",
+    "questions": [
+      "avoid-flood-in-the-city"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8498691/mongodb-summer-internship-on-campus-inte-dz5r/"
+  },
+  {
+    "company": "Keploy",
+    "reported": "2026-09-01",
+    "stage": "Internship",
+    "questions": [
+      "sum-of-distances-in-tree"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8496204/keploy-internship-interview-experience-2-m0yy/",
+    "event": "2026-08-28"
+  },
+  {
+    "company": "Keploy",
+    "reported": "2026-09-01",
+    "stage": "Internship",
+    "questions": [
+      "generate-parentheses"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8496204/keploy-internship-interview-experience-2-m0yy/",
+    "event": "2026-09-01"
+  },
+  {
+    "company": "American Express",
+    "reported": "2026-08-04",
+    "stage": "OA",
+    "questions": [
+      "minimum-moves-to-spread-stones-over-grid"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8440291/american-express-amex-oa-experience-2026-ddiy/",
+    "event": "2026-08-04"
+  },
+  {
+    "company": "Google",
+    "reported": "2026-07-29",
+    "stage": "Internship",
+    "questions": [
+      "insert-delete-getrandom-o1",
+      "insert-delete-getrandom-o1-duplicates-allowed"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8427439/google-sde-intern-interview-summer-2026-82cw8/"
+  },
+  {
+    "company": "PhonePe",
+    "reported": "2026-07-25",
+    "stage": "Internship",
+    "questions": [
+      "shortest-bridge",
+      "shortest-path-in-a-grid-with-obstacles-elimination"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8418761/phonepe-sde-intern-interview-experience-q4q3x/"
+  },
+  {
+    "company": "PhonePe",
+    "reported": "2026-07-25",
+    "stage": "Internship",
+    "questions": [
+      "minimum-number-of-taps-to-open-to-water-a-garden"
+    ],
+    "match": "equivalent",
+    "url": "https://leetcode.com/discuss/post/8418761/phonepe-sde-intern-interview-experience-q4q3x/"
+  },
+  {
+    "company": "Intuit",
+    "reported": "2026-07-29",
+    "stage": "Campus · OA",
+    "questions": [
+      "dungeon-game",
+      "alien-dictionary",
+      "find-median-from-data-stream"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8428105/intuit-oa-questions-on-campus-by-ishowco-m7cr/"
+  },
+  {
+    "company": "Adobe",
+    "reported": "2026-10-13",
+    "stage": "Experienced",
+    "questions": [
+      "basic-calculator"
+    ],
+    "match": "named",
+    "url": "https://leetcode.com/discuss/post/8569781/adobe-mts-c-software-engineer-india-sept-h6bk/",
+    "eventMonth": "2026-09"
+  }
+]

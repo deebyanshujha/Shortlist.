@@ -34,18 +34,6 @@
     "date": "2026-07-12",
     "license": "MIT"
   },
-  "practice": {
-    "url": "https://github.com/fridaydotnew/Company-Wise-DSA-Sheets",
-    "revision": "dbcd5f1ad60ca38cfc52d53babe651f5e0f1935c",
-    "date": "2025-11-25",
-    "license": "MIT"
-  },
-  "assessment": {
-    "url": "https://github.com/khurdiaakshat123/company_pyqs",
-    "revision": "8df15a81aa9347e7765ee7d0d7cf05191c17019d",
-    "date": "2026-10-24",
-    "license": "MIT"
-  },
   "cross": {
     "url": "https://github.com/callmenixsh/crossDSA",
     "revision": "6adc8451b180c88337dc6c75f001d979ae795d30",
@@ -87,5 +75,10 @@
     "url": "https://www.geeksforgeeks.org/interview-experiences/",
     "date": "2025-07-23",
     "license": "Individually referenced public reports"
+  },
+  "experiences": {
+    "url": "https://leetcode.com/discuss/",
+    "date": "2026-12-17",
+    "license": "Public interview accounts; hand-checked link references only"
   }
 }

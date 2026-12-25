@@ -1,23 +1,68 @@
 """Cross-source company identifiers. V1 identifiers are also localStorage keys."""
+
 import json
 import re
 from pathlib import Path
 
-EXISTING = json.loads(Path(__file__).with_name('baseline.json').read_text(encoding='utf8'))
+EXISTING = json.loads(
+    Path(__file__).with_name("baseline.json").read_text(encoding="utf8")
+)
 TOPICS = {
-    "Arrays", "Strings", "Linked List", "Hash Table", "Binary Search", "Two Pointers",
-    "Stacks & Queues", "Graph", "Dynamic Programming", "Greedy", "Recursion", "Sorting",
-    "Depth-first Search", "Matrices (2D Arrays)", "Binary Trees", "SQL", "Math",
-    "Number Theory", "Bit Manipulation", "Trees", "Breadth-first Search", "Backtracking",
-    "Binary Search Trees", "Heap", "Computational Geometry", "Tries", "Ad-Hoc",
+    "Arrays",
+    "Strings",
+    "Linked List",
+    "Hash Table",
+    "Binary Search",
+    "Two Pointers",
+    "Stacks & Queues",
+    "Graph",
+    "Dynamic Programming",
+    "Greedy",
+    "Recursion",
+    "Sorting",
+    "Depth-first Search",
+    "Matrices (2D Arrays)",
+    "Binary Trees",
+    "SQL",
+    "Math",
+    "Number Theory",
+    "Bit Manipulation",
+    "Trees",
+    "Breadth-first Search",
+    "Backtracking",
+    "Binary Search Trees",
+    "Heap",
+    "Computational Geometry",
+    "Tries",
+    "Ad-Hoc",
 }
 IGNORE = {
-    "unknown", "FAANG", "Ignite Intern", "Crowdsource by Google - Jaipur Community",
-    "Amazon Microsoft", "DE Shaw India , Amazon", "Microsoft,Google",
-    "Infosys, Walmart", "google, microsoft, amazon", "Amazon, Google, microsoft,",
-    "AmazonWOW", "Amazon Kindle", "TCs iON", "TCS iON", "Coders", "product based",
-    "Computer Science", "Product Based Company", "CS Fundamentals","unknown company",
-    "Various", "On campus", "Multiple Companies", "self", "Other", "Others",
+    "unknown",
+    "FAANG",
+    "Ignite Intern",
+    "Crowdsource by Google - Jaipur Community",
+    "Amazon Microsoft",
+    "DE Shaw India , Amazon",
+    "Microsoft,Google",
+    "Infosys, Walmart",
+    "google, microsoft, amazon",
+    "Amazon, Google, microsoft,",
+    "AmazonWOW",
+    "Amazon Kindle",
+    "TCs iON",
+    "TCS iON",
+    "Coders",
+    "product based",
+    "Computer Science",
+    "Product Based Company",
+    "CS Fundamentals",
+    "unknown company",
+    "Various",
+    "On campus",
+    "Multiple Companies",
+    "self",
+    "Other",
+    "Others",
 }
 # Only resolve documented brand spellings and entity variants. Keep subsidiaries
 # separate when an employer name is ambiguous (for example Square and Block).
@@ -168,18 +213,23 @@ EY|EY India
 Samsung|Samsung Electronics India
 Accenture|Accenture Solutions
 """
+
+
 def key(s):
     return re.sub(r"[\W_]+", "", s.casefold())
+
 
 def short(raw):
     # Strip legal suffixes, preserving the rest of the employer's name.
     return re.sub(
         r"(?i)(?:,?\s+(?:pvt\.?\s*(?:ltd\.?|limited)?|private (?:ltd\.?|limited)|limited|inc\.?|ltd\.?|llc))+$",
-        "",raw.strip()
+        "",
+        raw.strip(),
     ).strip()
 
+
 NAMED = {}
-LABELS+="""
+LABELS += """
 Infosys|Infosys India|Infosys privite limited
 Accenture|Accenture India
 Cognizant|Cognizant India
@@ -222,7 +272,7 @@ Amazon|Amazon development services
 J.P. Morgan|JPMorgan Chase and Co
 
 """
-LABELS+="""
+LABELS += """
 Accenture|Accenture Technology Solutions India
 Infosys|Infosys India
 Capgemini|Capgemini India|Capgemini Technology Services India
@@ -294,23 +344,45 @@ HCL|HCLTech|HCL Technologies
 TCS|Tata Consultancy service (TCS)
 """
 for line in LABELS.strip().splitlines():
-    label,*variants=line.split("|")
-    for value in [label,*variants]:
-        NAMED[key(short(value))]=label
+    label, *variants = line.split("|")
+    for value in [label, *variants]:
+        NAMED[key(short(value))] = label
+
 
 def canonical(label):
     if not label or label in IGNORE or label in TOPICS:
         return ""
-    literal=short(label)
-    if key(literal) in {"company","codinground","xyzcompany","variouscompanies","codingplatform","unidentified","abccompany","productbased","servicebasedcompany","startup","startupcompany","productbasedcompany","unknown","technology","others","faang","multiplecompanies","servicebased","techcompany","igniteintern"}:
+    literal = short(label)
+    if key(literal) in {
+        "company",
+        "codinground",
+        "xyzcompany",
+        "variouscompanies",
+        "codingplatform",
+        "unidentified",
+        "abccompany",
+        "productbased",
+        "servicebasedcompany",
+        "startup",
+        "startupcompany",
+        "productbasedcompany",
+        "unknown",
+        "technology",
+        "others",
+        "faang",
+        "multiplecompanies",
+        "servicebased",
+        "techcompany",
+        "igniteintern",
+    }:
         return ""
-    candidate=NAMED.get(key(literal),literal)
-    if key(candidate)=="cctechcentreforcomputationaltechnologies":
+    candidate = NAMED.get(key(literal), literal)
+    if key(candidate) == "cctechcentreforcomputationaltechnologies":
         return "CCTech"
-    if key(candidate)=="42gearmobilitysystems":
+    if key(candidate) == "42gearmobilitysystems":
         return "42Gears Mobility Systems"
-    return EXISTING.get(key(candidate),candidate)
+    return EXISTING.get(key(candidate), candidate)
+
 
 def github_label(slug):
     return canonical(slug.replace("-", " ").title())
-

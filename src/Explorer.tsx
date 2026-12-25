@@ -46,12 +46,24 @@ import {
 } from './library'
 import { Empty, Logo, Star } from './Companies'
 
-import {Practice,ScoreHelp,platform,chooseLink,links,evidenceNames,scoreHint,matchesEvidence} from './Practice'
+import {
+  relevance,
+  Practice,
+  ScoreHelp,
+  platform,
+  chooseLink,
+  links,
+  evidenceNames,
+  scoreHint,
+  matchesEvidence,
+} from './Practice'
 type Row = Question & { companies: Company[]; edge?: Edge; score?: number }
 type Filters = {
-  platform?:string
-  kind?:string
-  dataset?:string
+  platform?: string
+  kind?: string
+  dataset?: string
+  order?: string
+  reported?: string
   query: string
   topics: string[]
   companies: string[]
@@ -76,6 +88,13 @@ const windows: Record<string, string> = {
   '3m': '3 months',
   '6m': '6 months',
 }
+function shiftMonths(stamp: number, months: number) {
+  const d = new Date(stamp)
+  const target = d.getUTCMonth() - months
+  const last = new Date(Date.UTC(d.getUTCFullYear(), target + 1, 0))
+  return Date.UTC(d.getUTCFullYear(), target, Math.min(d.getUTCDate(), last.getUTCDate()))
+}
+
 function Multi({
   label,
   values,
@@ -89,7 +108,18 @@ function Multi({
 }) {
   const [open, show] = useState(false)
   const [term, search] = useState('')
-  const matches = options.filter(([, title]) => norm(title).includes(norm(term)))
+  const matches = useMemo(() => {
+    const input = norm(term)
+    const token = input === 'facebook' ? 'meta' : input === 'jpmc' ? 'jpmorgan' : input
+    return options
+      .filter(([, title]) => norm(title).includes(token))
+      .sort(
+        (a, b) =>
+          Number(values.includes(b[0])) - Number(values.includes(a[0])) ||
+          Number(norm(b[1]) === token) - Number(norm(a[1]) === token) ||
+          Number(norm(b[1]).startsWith(token)) - Number(norm(a[1]).startsWith(token)),
+      )
+  }, [options, term, values])
   return (
     <div
       className="multi"
@@ -123,7 +153,7 @@ function Multi({
             onChange={(e) => search(e.target.value)}
             placeholder={'Find ' + label.toLowerCase() + '...'}
           />
-          {matches.slice(0,80).map(([value, name]) => (
+          {matches.slice(0, 80).map(([value, name]) => (
             <button
               key={value}
               aria-pressed={values.includes(value)}
@@ -133,7 +163,8 @@ function Multi({
               {values.includes(value) && <Check />}
             </button>
           ))}
-          {matches.length>80&&<p className='muted'>Type to narrow {fmt(matches.length)} matches.</p>}{!matches.length && <p>No matches</p>}
+          {matches.length > 80 && <p className="muted">Type to narrow {fmt(matches.length)} matches.</p>}
+          {!matches.length && <p>No matches</p>}
         </div>
       )}
     </div>
@@ -190,7 +221,31 @@ const csvCell = (value: string | number = '') => {
   const v = String(value)
   return '"' + (/^[\s]*[=+@-]/.test(v) ? "'" : '') + v.replaceAll('"', '""') + '"'
 }
-function exportTable(rows: Row[], name: string, done: Set<string>, window: string, scoring:string) {
+// Keep dates and role labels scoped to the company selection.
+function describe(q: Question, companies: Company[], evidence: Edge[]): Row {
+  if (!evidence.length) return { ...q, companies, edge: undefined }
+  const reports = evidence
+    .flatMap((e) =>
+      (e.reports || []).map((note) => ({
+        ...note,
+        employer: companies.find((c) => c.code === e.employer)?.name,
+      })),
+    )
+    .sort((a, b) => b.reported.localeCompare(a.reported))
+  const edge = {
+    ...evidence[0],
+    sources: [...new Set(evidence.flatMap((e) => e.sources))],
+    scores: {},
+    reports,
+    latest: reports[0]?.reported,
+    intern: evidence.some((e) => e.intern),
+    oa: evidence.some((e) => e.oa),
+    grad: evidence.some((e) => e.grad),
+    campus: evidence.some((e) => e.campus),
+  }
+  return { ...q, companies, edge }
+}
+function exportTable(rows: Row[], name: string, done: Set<string>, window: string, scoring: string) {
   const lines = [
     [
       'ID',
@@ -204,6 +259,8 @@ function exportTable(rows: Row[], name: string, done: Set<string>, window: strin
       'Window',
       'Score source',
       'Sources',
+      'Last reported',
+      'Report links',
     ],
     ...rows.map((r) => [
       r.id,
@@ -215,8 +272,10 @@ function exportTable(rows: Row[], name: string, done: Set<string>, window: strin
       done.has(r.uid) ? 'Yes' : 'No',
       r.score ?? '',
       windows[window] || '',
-      r.score!=null ? scoring : '',
+      r.score != null ? scoring : '',
       r.edge?.sources.join(' | ') || '',
+      r.edge?.latest || '',
+      r.edge?.reports?.map((r) => r.url).join(' | ') || '',
     ]),
   ]
   download(
@@ -243,7 +302,10 @@ export default function Explorer(props: Props) {
       if (current) fill((edges as Edge[]).map((edge) => ({ ...qs[edge.q], edge, companies: [current] })))
       else
         fill(
-          qs.map((q, i) => ({ ...q, companies: (edges as number[][])[i].map((n) => db.companies[n]) })),
+          qs.map((q, i) => {
+            const companies = (edges as number[][])[i].map((n) => db.companies[n])
+            return describe(q, companies, q.evidence || [])
+          }),
         )
     }
     collect().catch(() => {
@@ -279,7 +341,7 @@ export default function Explorer(props: Props) {
   return <Table {...props} rows={rows} />
 }
 
-function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
+function Table({ shared, current, saved, rows: catalogRows }: Props & { rows: Row[] }) {
   const { p, db, flip, notify } = shared
   const params = new URLSearchParams(location.hash.split('?')[1])
   const [remember, set] = useLocal<Filters>(
@@ -289,8 +351,21 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
   const [f, change] = useState<Filters>(() =>
     params.size
       ? { ...initial, query: params.get('q') || '', topics: params.getAll('topic') }
-      : {...initial,...remember,sorting:remember.sorting.filter(x=>x.id!=='count')},
+      : { ...initial, ...remember, sorting: remember.sorting?.filter((x) => x.id !== 'count') || [] },
   )
+  const rows = useMemo(() => {
+    if (current || !f.companies.length) return catalogRows
+    const selected = new Set(f.companies)
+    return catalogRows.map((row) =>
+      row.evidence?.length
+        ? describe(
+            row,
+            row.companies,
+            row.evidence.filter((e) => selected.has(e.employer)),
+          )
+        : row,
+    )
+  }, [catalogRows, current, f.companies])
   const [page, go] = useState(0)
   const update = (patch: Partial<Filters>) => {
     go(0)
@@ -306,33 +381,115 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
     [rows, bookmarks, saved],
   )
   const topics = useMemo(() => Array.from(new Set(rows.flatMap((q) => q.topics))).sort(), [rows])
-  const platforms=useMemo(()=>Array.from(new Set(rows.flatMap(q=>links(q).map(v=>platform(v.url))))).sort(),[rows])
-  const host=platforms.includes(f.platform??'')?f.platform!:''
-  const kinds=useMemo(()=>current?evidenceNames.filter(label=>rows.some(q=>q.edge&&matchesEvidence(q.edge,label))):[],[current,rows])
-  const kind=kinds.includes(f.kind??'')?f.kind!:''
-  const editions=useMemo(()=>current?current.sources.filter(s=>rows.some(r=>{
-    const edge=r.edge
-    return s==='snapshot'?edge&&Object.keys(edge.scores).length:s==='companies'?edge?.prior!=null:edge?.imports?.[s]
-  })):[],[rows,current])
-  const preferred=editions.includes('snapshot')?'snapshot':editions[0]||''
-  const edition=editions.includes(f.dataset||'')?f.dataset!:preferred
-  const getScores=(e?:Edge)=>edition==='snapshot'?e?.scores:edition==='companies'?(e?.prior!=null?{'':e.prior}:undefined):e?.imports?.[edition]
-  const periods=useMemo(()=>Object.keys(windows).filter(k=>rows.some(q=>k in (getScores(q.edge)??{}))),[rows,edition])
-  const period=periods.includes(f.window)?f.window:''
-  const hint=scoreHint(edition,db.sources,windows[period]||'Full list')
-  const rowsById=useMemo(()=>new Map(rows.map(q=>[q.uid,q])),[rows])
-  const searchMap=useMemo(()=>rows.map(q=>[q.title,q.uid,q.difficulty,...q.topics,...q.companies.map(c=>c.name),...links(q).flatMap(v=>[v.title,platform(v.url)])].join(' ').toLowerCase()),[rows])
-  const searchIndex=useMemo(()=>new Map(rows.map((q,i)=>[q.uid,searchMap[i]])),[rows,searchMap])
+  const platforms = useMemo(
+    () => Array.from(new Set(rows.flatMap((q) => links(q).map((v) => platform(v.url))))).sort(),
+    [rows],
+  )
+  const host = platforms.includes(f.platform ?? '') ? f.platform! : ''
+  const kinds = useMemo(
+    () => evidenceNames.filter((label) => rows.some((q) => q.edge && matchesEvidence(q.edge, label))),
+    [current, rows],
+  )
+  const kind = kinds.includes(f.kind ?? '') ? f.kind! : ''
+  const editions = useMemo(
+    () =>
+      current
+        ? current.sources.filter((s) =>
+            rows.some((r) => {
+              const edge = r.edge
+              return s === 'snapshot'
+                ? edge && Object.values(edge.scores).some((v) => v != null)
+                : s === 'companies'
+                  ? edge?.prior != null
+                  : edge?.imports?.[s]
+            }),
+          )
+        : [],
+    [rows, current],
+  )
+  const preferred = editions.includes('snapshot') ? 'snapshot' : editions[0] || ''
+  const edition = editions.includes(f.dataset || '') ? f.dataset! : preferred
+  const getScores = (e?: Edge) =>
+    edition === 'snapshot'
+      ? e?.scores
+      : edition === 'companies'
+        ? e?.prior != null
+          ? { '': e.prior }
+          : undefined
+        : e?.imports?.[edition]
+  const today = new Date()
+  const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  const reportCutoffs = useMemo(
+    () =>
+      Object.entries({
+        '30 days': day - 29 * 86400000,
+        '60 days': day - 59 * 86400000,
+        '90 days': day - 89 * 86400000,
+        '6 months': shiftMonths(day, 6),
+      })
+        .map(([label, t]) => [label, new Date(t).toISOString().slice(0, 10)] as const)
+        .filter(([, t]) => rows.some((q) => q.edge?.latest && q.edge.latest >= t)),
+    [rows, day],
+  )
+  const cutoff = reportCutoffs.find(([key]) => key === f.reported)?.[1]
+  const periods = useMemo(
+    () => Object.keys(windows).filter((k) => rows.some((q) => k in (getScores(q.edge) ?? {}))),
+    [rows, edition],
+  )
+  const period = periods.includes(f.window) ? f.window : ''
+  const hint = scoreHint(edition, db.sources, windows[period] || 'Full list')
+  const rowsById = useMemo(() => new Map(rows.map((q) => [q.uid, q])), [rows])
+  const searchIndex = useMemo(() => {
+    const out = new Map<string, string>()
+    for (const q of rows) {
+      const raw = [
+        q.title,
+        q.uid,
+        q.difficulty,
+        ...q.topics,
+        ...q.companies.map((c) => c.name),
+        ...links(q).flatMap((v) => [v.title, platform(v.url)]),
+      ]
+        .join(' ')
+        .toLowerCase()
+      out.set(q.uid, raw + ' ' + norm(q.title) + ' ' + q.companies.map((c) => c.code).join(' '))
+    }
+    return out
+  }, [rows])
   const query = useDeferredValue(f.query)
+  const latestPost = useMemo(
+    () =>
+      rows.reduce(
+        (latest, q) => (q.edge?.latest && q.edge.latest > latest ? q.edge.latest : latest),
+        '',
+      ),
+    [rows],
+  )
+  const datasetDate = current?.sources
+    .filter((s) => s !== 'experiences' && s !== 'campus')
+    .map((s) => db.sources[s])
+    .filter((d) => d && d !== 'Undated')
+    .sort()
+    .at(-1)
+  const auto = latestPost && f.order === 'Most recent' ? 'Most recent' : 'Recommended'
   const filtered = useMemo(() => {
-    const terms = query.toLowerCase().replace(/^(?:gfg|geeks for geeks)\b/,'geeksforgeeks').replace(/^lc\s*(?=\d+$)/,'').replace(/^#/, '').trim().split(/\s+/)
-    return available
+    const terms = query
+      .toLowerCase()
+      .replace(/^facebook\b/, 'meta')
+      .replace(/^jpmc\b/, 'jpmorgan')
+      .replace(/^(?:gfg|geeks for geeks)\b/, 'geeksforgeeks')
+      .replace(/^lc\s*(?=\d+$)/, '')
+      .replace(/^#/, '')
+      .trim()
+      .split(/\s+/)
+    const matches = available
       .filter((q) => {
         if (
+          (cutoff && (!q.edge?.latest || q.edge.latest < cutoff)) ||
           (f.difficulty && q.difficulty !== f.difficulty) ||
-          (period && !(period in (getScores(q.edge)??{})))||
- (host && !links(q).some(v=>platform(v.url)===host))||
- (kind&&(!q.edge||!matchesEvidence(q.edge,kind)))
+          (period && !(period in (getScores(q.edge) ?? {}))) ||
+          (host && !links(q).some((v) => platform(v.url) === host)) ||
+          (kind && (!q.edge || !matchesEvidence(q.edge, kind)))
         )
           return false
         if (
@@ -347,13 +504,61 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
         )
           return false
         if (!terms[0]) return true
-        if (/^#?[0-9]+$/.test(query.trim())) return q.id === terms[0]
-        const text=searchIndex.get(q.uid)!
-        return terms.every(t=>text.includes(t))
+        if (/^(?:#|lc\s*)?[0-9]+$/i.test(query.trim())) return q.id === terms[0]
+        const text = searchIndex.get(q.uid)!
+        return terms.every((t) => text.includes(t))
       })
-      .map(q=>({...q,url:chooseLink(q,host,q.edge),score:getScores(q.edge)?.[period]??undefined}))
-  },[available, query, period, f.difficulty, f.status, f.topics, f.companies, done, bookmarks,host,kind,edition,searchIndex])
-  const hasFreq=rows.some(q=>getScores(q.edge)?.[period]!=null)
+      .map((q) => ({
+        ...q,
+        url: chooseLink(q, host, q.edge),
+        score: current ? (getScores(q.edge)?.[period] ?? undefined) : undefined,
+      }))
+    const needle = query.toLowerCase().trim()
+    function titleRank(q: Row) {
+      const title = q.title.toLowerCase()
+      if (title === needle) return 3
+      if (title.startsWith(needle)) return 2
+      return Number(title.includes(needle))
+    }
+    // Keep true exact title queries above looser matches in the default view.
+    return matches.sort((a, b) => {
+      const byName = needle ? titleRank(b) - titleRank(a) : 0
+      const latest = (b.edge?.latest || '').localeCompare(a.edge?.latest || '')
+      if (auto === 'Most recent') return latest
+      if (!current) return byName || latest
+      const byScore =
+        a.score === undefined
+          ? Number(b.score !== undefined)
+          : b.score === undefined
+            ? -1
+            : b.score - a.score
+      return (
+        byName ||
+        relevance(b.edge) - relevance(a.edge) ||
+        latest ||
+        byScore ||
+        a.title.localeCompare(b.title)
+      )
+    })
+  }, [
+    available,
+    query,
+    period,
+    f.difficulty,
+    f.status,
+    f.topics,
+    f.companies,
+    done,
+    bookmarks,
+    host,
+    kind,
+    edition,
+    searchIndex,
+    auto,
+    current,
+    cutoff,
+  ])
+  const hasFreq = !!current && rows.some((q) => getScores(q.edge)?.[period] != null)
   const cols = useMemo<ColumnDef<Row>[]>(
     () => [
       {
@@ -376,10 +581,16 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
         header: 'Question',
         accessorKey: 'title',
         cell: ({ row: { original: r } }) => (
-          <><a className="titleLink" href={r.url} target="_blank" rel="noopener noreferrer">
-            {r.id && platform(r.url)==='LeetCode' && <span>{r.id}.</span>} {r.title}{' '}
-            {r.paid && platform(r.url)==='LeetCode' && <LockKeyhole aria-label="Premium" size={13} />} <ExternalLink size={13} />
-          </a><Practice item={rowsById.get(r.uid)!} db={db} edge={r.edge}/></>
+          <>
+            <a className="titleLink" href={r.url} target="_blank" rel="noopener noreferrer">
+              {r.id && platform(r.url) === 'LeetCode' && <span>{r.id}.</span>} {r.title}{' '}
+              {r.paid && platform(r.url) === 'LeetCode' && (
+                <LockKeyhole aria-label="Premium" size={13} />
+              )}{' '}
+              <ExternalLink size={13} />
+            </a>
+            <Practice item={rowsById.get(r.uid)!} db={db} edge={r.edge} />
+          </>
         ),
       },
       {
@@ -396,7 +607,7 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
         enableSorting: false,
         cell: ({ row: { original: r } }) => (
           <div className="tags">
-            {r.topics.slice(0,2).map((t) => (
+            {r.topics.slice(0, 2).map((t) => (
               <button
                 key={t}
                 className={f.topics.includes(t) ? 'active' : ''}
@@ -429,7 +640,12 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
               accessorKey: 'score',
               sortDescFirst: true,
               sortUndefined: 'last' as const,
-              cell: ({ row: { original: r } }: { row: { original: Row } }) => r.score ?? '—',
+              cell: ({ row: { original: r } }: { row: { original: Row } }) =>
+                r.score ?? (
+                  <span aria-label="Score unavailable" className="unknownScore">
+                    —
+                  </span>
+                ),
             },
           ]
         : []),
@@ -467,6 +683,14 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
     ],
     [current, done, bookmarks, f.topics, hasFreq, periods, db],
   )
+  const sortMode =
+    f.sorting[0]?.id === 'score' && f.sorting[0].desc && hasFreq
+      ? 'Highest frequency'
+      : f.sorting[0]?.id === 'difficulty' && !f.sorting[0].desc
+        ? 'Difficulty'
+        : f.sorting.length
+          ? 'Column order'
+          : auto
   const pageIndex = Math.min(page, Math.max(0, Math.ceil(filtered.length / 25) - 1))
   const table = useReactTable({
     data: filtered,
@@ -474,12 +698,20 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
     getCoreRowModel: core,
     getSortedRowModel: sortRows,
     getPaginationRowModel: paginate,
-    state: { sorting: f.sorting.filter(s=>s.id!=='count' && (s.id!=='score'||hasFreq)), pagination: { pageIndex, pageSize: 25 } },
+    state: {
+      sorting: f.sorting.filter((s) => s.id !== 'count' && (s.id !== 'score' || hasFreq)),
+      pagination: { pageIndex, pageSize: 25 },
+    },
     onSortingChange: (v) => update({ sorting: typeof v === 'function' ? v(f.sorting) : v }),
     autoResetPageIndex: false,
   })
   const active = !!(
-    host || kind || edition!==preferred || f.query ||
+    auto !== 'Recommended' ||
+    cutoff ||
+    host ||
+    kind ||
+    edition !== preferred ||
+    f.query ||
     f.status ||
     f.difficulty ||
     period ||
@@ -517,9 +749,8 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
             {current.levels.reduce((a, b) => a + b, 0) < current.total && (
               <span>{current.total - current.levels.reduce((a, b) => a + b, 0)} Unknown</span>
             )}
-            <span title={current.sources.map(s=>sourceLabel(s)+' · '+db.sources[s]).join('\n')}>
-             Latest list · {current.sources.map(s=>db.sources[s]).filter(d=>d&&d!=='Undated').sort().at(-1)||'Undated'}
-            </span>
+            {datasetDate && <span>Latest dataset · {datasetDate}</span>}
+            <span>{latestPost ? 'Latest post · ' + latestPost : 'No dated candidate reports'}</span>
           </div>
         </>
       ) : saved ? (
@@ -535,7 +766,9 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
           <input
             type="search"
             placeholder={
-              current ? 'Search title, ID or topic...' : 'Search title, ID, topic, difficulty or company...'
+              current
+                ? 'Search title, ID or topic...'
+                : 'Search title, ID, topic, difficulty or company...'
             }
             value={f.query}
             onChange={(e) => update({ query: e.target.value })}
@@ -567,25 +800,91 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
           value={f.status}
           set={(status) => update({ status })}
         />
-        {platforms.length>1&&<Picker title="Platform" choices={platforms} value={host} set={platform=>update({platform})}/>}
-        {kinds.length>0&&<Picker title="Evidence" choices={kinds} value={kind} set={kind=>update({kind})}/>}
+        {platforms.length > 1 && (
+          <Picker
+            title="Platform"
+            choices={platforms}
+            value={host}
+            set={(platform) => update({ platform })}
+          />
+        )}
+        {kinds.length > 0 && (
+          <Picker title="Evidence" choices={kinds} value={kind} set={(kind) => update({ kind })} />
+        )}
         {periods.length > 0 && (
           <Picker
-            title="Recency"
+            title="List window"
             choices={periods}
             value={period}
             set={(window) => update({ window })}
           />
         )}
       </div>
-      {current&&<div className="sourceRow">
-        {editions.length>0&&<>
-          <label>Score list {editions.length>1?<select aria-label="Score source" value={edition} onChange={e=>update({dataset:e.target.value,window:'',sorting:[]})}>
-          {editions.map(s=><option key={s} value={s}>{s==='snapshot'?'Jul 2026 · K. Jha':s==='companies'?'Dec 2025 · Kaggle':sourceLabel(s)}</option>)}</select>:<b>{db.sources[edition]}</b>}</label>
-          <ScoreHelp copy={hint}/>
-          </>}
-        <details><summary>Sources &amp; dates</summary><div>{current.sources.map(s=><p key={s}><span>{sourceLabel(s)}</span><b>{db.sources[s]}</b></p>)}</div></details>
-      </div>}
+      {current && (
+        <div className="sourceRow">
+          {editions.length > 0 && (
+            <>
+              <label>
+                Score list{' '}
+                {editions.length > 1 ? (
+                  <select
+                    aria-label="Score source"
+                    value={edition}
+                    onChange={(e) => update({ dataset: e.target.value, window: '', sorting: [] })}
+                  >
+                    {editions.map((s) => (
+                      <option key={s} value={s}>
+                        {s === 'snapshot'
+                          ? 'Jul 2026 · K. Jha'
+                          : s === 'companies'
+                            ? 'Dec 2025 · Kaggle'
+                            : sourceLabel(s)}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <b>{db.sources[edition]}</b>
+                )}
+              </label>
+              <ScoreHelp copy={hint} />
+            </>
+          )}
+          {reportCutoffs.length > 0 && (
+            <label>
+              Report age
+              <select
+                aria-label="Report age"
+                value={cutoff ? f.reported : ''}
+                onChange={(e) => update({ reported: e.target.value })}
+              >
+                <option value="">All time</option>
+                {reportCutoffs.map(([v]) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <details className="rankGuide">
+            <summary>How ranking works</summary>
+            <div>
+              Recommended puts named candidate reports first, followed by reported variants, snapshot
+              windows from shortest to longest, other list entries and older tags. Ties use the newest
+              report, then the selected score within that group. Historical counts stay out of ranking.
+            </div>
+          </details>
+          <details>
+            <summary>Sources &amp; dates</summary>
+            <div>
+              {current.sources.map((s) => (
+                <p key={s}>
+                  <span>{sourceLabel(s)}</span>
+                  <b>{s === 'experiences' ? latestPost : db.sources[s]}</b>
+                </p>
+              ))}
+            </div>
+          </details>
+        </div>
+      )}
       <div className="results">
         <span>
           {fmt(filtered.length)} {filtered.length === 1 ? 'question' : 'questions'}
@@ -596,7 +895,41 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
             Clear filters
           </button>
         )}
+        {!current && reportCutoffs.length > 0 && (
+          <Picker
+            title="Report age"
+            choices={reportCutoffs.map(([v]) => v)}
+            value={cutoff ? f.reported || '' : ''}
+            set={(reported) => update({ reported })}
+          />
+        )}
         <div className="grow" />
+        <label className="orderBy btn">
+          <ArrowUpDown />
+          <select
+            aria-label="Sort questions"
+            value={sortMode}
+            onChange={(e) => {
+              const v = e.target.value
+              update({
+                order: v === 'Most recent' ? v : 'Recommended',
+                sorting:
+                  v === 'Highest frequency'
+                    ? [{ id: 'score', desc: true }]
+                    : v === 'Difficulty'
+                      ? [{ id: 'difficulty', desc: false }]
+                      : [],
+              })
+            }}
+          >
+            <option>Recommended</option>
+            {latestPost && <option>Most recent</option>}
+            {hasFreq && <option>Highest frequency</option>}
+            <option>Difficulty</option>
+            {sortMode === 'Column order' && <option disabled>Column order</option>}
+          </select>
+          <ChevronDown />
+        </label>
         <button
           className="btn"
           disabled={!filtered.length}
@@ -619,7 +952,8 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
               table.getSortedRowModel().rows.map((r) => r.original),
               label,
               done,
-              period,sourceLabel(edition)+" "+(db.sources[edition]||""),
+              period,
+              sourceLabel(edition) + ' ' + (db.sources[edition] || ''),
             )
           }
         >
@@ -641,6 +975,12 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
               <X />
             </button>
           ))}
+        </div>
+      )}
+      {sortMode === 'Most recent' && (
+        <div className="sortGuide">
+          Sorted by the candidate’s publication date. Undated questions follow dated reports. Dataset
+          release dates do not indicate when a question was asked.
         </div>
       )}
       {!filtered.length ? (
@@ -667,7 +1007,7 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
                         <th
                           key={h.id}
                           className={h.id}
-                          title={h.id==="score"?hint:undefined}
+                          title={h.id === 'score' ? hint : undefined}
                           aria-sort={
                             sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined
                           }
@@ -725,7 +1065,8 @@ function Table({ shared, current, saved, rows }: Props & { rows: Row[] }) {
       )}
       {current && (
         <p className="note">
-          {hasFreq && 'A dash means the selected list supplied no score. '} Open the info icon on a question to see its practice links and sources.
+          {hasFreq && 'A dash means the selected list supplied no score. '} Open the info icon on a
+          question to see its practice links and sources.
         </p>
       )}
       {normal && (

@@ -29,13 +29,14 @@ import {
   popular,
   norm,
   download,
-  sourceLabel,companyMatches,
+  sourceLabel,
+  companyMatches,
   type Index,
   type Shared,
   type Personal,
 } from './library'
 import { Directory, Home, Logo, Cards } from './Companies'
-import {platform} from './Practice'
+import { platform } from './Practice'
 import './style.css'
 const Explorer = lazy(() => import('./Explorer'))
 const links = [
@@ -59,7 +60,12 @@ function Palette({ db, close }: { db: Index; close: () => void }) {
   const [cursor, move] = useState(0)
   const [result, setResult] = useState<{ url: string; title: string }[]>([])
   const [failed, fail] = useState(false)
-  const query = term.trim().replace(/^gfg\b/i,'GeeksforGeeks').replace(/^lc\s*#?(?=\d+$)/i,'')
+  const query = term
+    .trim()
+    .replace(/^facebook\b/i, 'Meta')
+    .replace(/^jpmc\b/i, 'JP Morgan')
+    .replace(/^gfg\b/i, 'GeeksforGeeks')
+    .replace(/^lc\s*#?(?=\d+$)/i, '')
   useEffect(() => {
     let live = true
     if (query)
@@ -72,7 +78,7 @@ function Palette({ db, close }: { db: Index; close: () => void }) {
               combineWith: 'AND',
               boost: { title: 3, idText: 5 },
             })
-            .filter(v=>!/^#?[0-9]+$/.test(query)||qs[v.id].id===query.replace(/^#/,''))
+            .filter((v) => !/^#?[0-9]+$/.test(query) || qs[v.id].id === query.replace(/^#/, ''))
             .sort((a, b) => {
               const rank = (i: number) =>
                 qs[i].title.toLowerCase() === query.toLowerCase() || qs[i].id === query.replace(/^#/, '')
@@ -92,7 +98,7 @@ function Palette({ db, close }: { db: Index; close: () => void }) {
   }, [query])
   const all = query
     ? db.companies
-        .filter((c) => companyMatches(c,query))
+        .filter((c) => companyMatches(c, query))
         .sort(
           (a, b) =>
             Number(norm(b.name).startsWith(norm(query))) - Number(norm(a.name).startsWith(norm(query))),
@@ -169,20 +175,37 @@ async function makeSearch() {
     inverse(),
     load<Index>('index'),
   ])
-  const index = new MiniSearch({ fields: ['title', 'idText', 'topics', 'companies'] })
+  const index = new MiniSearch({
+    fields: ['title', 'idText', 'topics', 'companies'],
+    tokenize: (value) =>
+      value
+        .normalize('NFKD')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean),
+  })
   await index.addAllAsync(
     qs.map((q, id) => ({
       id,
-      title: [q.title,...(q.versions??[]).map(v=>v.title),platform(q.url),...(q.versions??[]).map(v=>platform(v.url))].join(' '),
+      title: [
+        q.title,
+        ...(q.versions ?? []).map((v) => v.title),
+        platform(q.url),
+        ...(q.versions ?? []).map((v) => platform(v.url)),
+      ].join(' '),
       idText: q.id || q.uid,
       topics: q.topics.join(' '),
       companies: companyIds[id].map((i) => db.companies[i].name).join(' '),
-    })),{chunkSize:650},
+    })),
+    { chunkSize: 650 },
   )
   return index
 }
 function inverseSearch() {
-  return (indexPromise ??= makeSearch().catch(err=>{indexPromise=undefined;throw err}))
+  return (indexPromise ??= makeSearch().catch((err) => {
+    indexPromise = undefined
+    throw err
+  }))
 }
 function Preferences({
   db,
@@ -275,17 +298,27 @@ function Preferences({
           </button>
         </div>
       )}
-      <h3>Dataset snapshots</h3>
-      <div className='sourceDates'>{Object.entries(db.sources).sort((a,b)=>b[1].localeCompare(a[1])).map(([s, d]) => (
-        <div key={s} className="between">
-          <span>{sourceLabel(s)}</span>
-          <time>{d}</time>
-        </div>
-      ))}</div>
+      <h3>Source dates</h3>
+      <div className="sourceDates">
+        {Object.entries(db.sources)
+          .sort((a, b) => b[1].localeCompare(a[1]))
+          .map(([s, d]) => (
+            <div key={s} className="between">
+              <span>{sourceLabel(s)}</span>
+              <time>{d}</time>
+            </div>
+          ))}
+      </div>
       <p>
-        Frequency Score is the value published for one company and window. Each list uses its own scale. Company tags describe community reports and suggested practice. Dates refer to the datasets.
+        Frequency Score is the value published for one company and window. Each list uses its own scale.
+        Report age uses publication dates. List windows end at the dataset snapshot. A company tag alone
+        gives no interview date.
       </p>
-      <a className="link" href="./v2-sources.txt" target="_blank" rel="noreferrer"><Database/>V2 sources and licences <ArrowUpRight/></a><a className="link" href="./sources.txt" target="_blank">
+      <a className="link" href="./v2-sources.txt" target="_blank" rel="noreferrer">
+        <Database />
+        V2 sources and licences <ArrowUpRight />
+      </a>
+      <a className="link" href="./sources.txt" target="_blank">
         <Database />
         Sources and licences <ArrowUpRight />
       </a>

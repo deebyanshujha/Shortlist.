@@ -1663,175 +1663,692 @@ header .actions .random {
     color: var(--sub);
   }
 }
-.sourceRow,.sourceRow label,.sourceRow summary,.practiceLine,.venue,.sectionTitle,.scoreLabel,.practiceDialog .between{display:flex;align-items:center}
-.sourceRow{gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:-9px 0 17px}
-.sourceRow label {gap:8px}
-.sourceRow label b{font-weight:530;color:var(--ink)}
-.sourceRow select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 23px 5px 9px;color:var(--ink);max-width: min(49vw,270px);text-overflow:ellipsis;background-image:linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat}
-.sourceRow details{position:relative}
-.sourceRow details+details{margin-left:auto}
-.sourceRow summary{gap:4px;cursor:pointer;list-style:none;padding:4px}
-.sourceRow summary:hover,.sourceRow details[open] summary,.evidence:hover,.sourceRow summary:focus-visible{color:var(--accent)}
-.explain svg,.evidence svg{width:14px;height:14px}
-.sourceRow details>div{position:absolute;z-index:4;border-radius:10px;box-shadow:0 5px 18px #1111;top:calc(100% + 5px);right:0;width:min(370px,89vw);max-height:320px;overflow:auto;padding:15px 18px;color:var(--ink);line-height:1.65;font-size:13px;background:var(--panel);border:1px solid var(--line)}
-.sourceRow .explain>div{right:auto;left:-135px;}
-.explain:not([open])>div{display:none}
-.explain:focus-within>div,.explain:hover>div,.explain[open]>div{display:block}
-.sourceRow details p{display:flex;justify-content:space-between;gap:16px;margin:4px 0}
-.sourceRow details p b{font-weight:510;white-space:nowrap}
-.practiceLine{gap:7px;flex-wrap:wrap;color:var(--sub);font-size:11.5px;line-height:1.4;margin-top:4px;font-weight:420}
-.practiceLine>span+span:before{content:'·';margin-right:6px}
-.practiceLine .stageTag{color:var(--accent)}
-.evidence{padding:3px;color:var(--dim);border-radius:5px}
-.practiceDialog{padding:22px;color:var(--ink);text-align:left;font-size:14px}
-.practiceDialog .sectionTitle{margin:0 0 20px}
-.practiceDialog h2{line-height:1.3;max-width:90%;font-size:20px}
-.practiceDialog h3{margin:20px 0 10px;font-size:15px}
-.practiceDialog p{color:var(--sub);margin-top:14px;font-size:13px;line-height:1.5}
-.practiceDialog .between{gap:12px;justify-content:space-between;line-height:1.9}
-.practiceDialog .between small{font-size:13px;white-space:nowrap}
-.venue{padding:11px 0;justify-content:space-between;gap:12px;border-block-start:1px solid var(--line)}
-.venue:hover{color:var(--accent)}
-.venue b{font-weight:560}
-.venue small{display:block;color:var(--sub);font-size:13px}
-td.title .titleLink{font-weight:550;text-wrap:pretty;word-break:break-word}
-td.title .titleLink svg{vertical-align:-1px}
-.tableBox :is(td,th).score{white-space:nowrap;font-size:12.5px}
-.tableBox td.score{font-size:13px;font-weight:510}
-.tableBox td{padding-block:9px}
-.tableBox td.topics{width:23%}
-.tableBox .tags{gap:4px}
-.tableBox .tags a,.tableBox .tags button{border-radius:5px;font-size:11.7px;padding:3px 7px}
-.tableBox td.title{width:35%}
-.tableBox td.actions .icon{width:31px;height:31px}
-.tableBox tbody tr{transition:background-color .12s}
-.tableBox tr:hover .titleLink{color:var(--accent)}
-.tableBox :is(.titleLink,.icon,.tags button,.check):focus-visible{outline-offset:2px}
-.tableBox .practiceLine button:hover{background:var(--soft)}
-.tableBox th{font-weight:550}
-.tableBox th button{gap:5px}
-.tableBox th button:has(svg){transition:color .15s}
-.tableBox th button:hover{color:var(--ink)}
-.tableBox th[aria-sort=descending],.tableBox th[aria-sort=ascending]{color:var(--accent)}
-.toolbar{margin-top:18px;gap:8px}
-.toolbar .btn select{font-weight:480}
-.toolbar select:focus-visible,.sourceRow select:focus-visible{outline:2px solid var(--brand)}
-@media(min-width:940px){
-.toolbar .input{min-width:212px}
-.tableBox tr:focus-within{background:var(--soft)}
+.sourceRow,
+.sourceRow label,
+.sourceRow summary,
+.practiceLine,
+.venue,
+.sectionTitle,
+.scoreLabel,
+.practiceDialog .between {
+  display: flex;
+  align-items: center;
 }
-@media (max-width:950px){
-.tableBox .tags a,.tableBox .tags button{font-size:11px}
-.sourceRow{row-gap:3px}
+.sourceRow {
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--sub);
+  margin: -9px 0 17px;
 }
-@media (max-width:620px){
- .tableBox :is(td,th).title{width:auto}
- .tableBox td.topics{width:auto}
- .tableBox td{padding:0}
- .tableBox .tags button,.tableBox .tags a{padding:4px 7px}
- .tableBox td.score{font-size:12px}
- .tableBox td.score:before{content:'Frequency Score  '}
- .tableBox th.score:before{content:none}
- .tableBox thead tr{align-items:center}
- .tableBox .tags .menu{top:auto}
- .tableBox .practiceLine{gap:4px;font-size:11px}
- .tableBox tr td.actions .icon{height:35px}
- .sourceRow{position:relative;align-items:center;font-size:12px;margin:0 0 10px}
- .sourceRow details{position:static}
- .sourceRow details>div{left:0;right:0;width:100%;top:100%}
- .sourceRow summary{padding:5px 0}
- .sourceRow label{gap:5px}
- .sourceRow label select{max-width:43vw}
- .sourceRow .explain summary{padding:9px 4px}
- .practiceDialog{padding:18px}
+.sourceRow label {
+  gap: 8px;
 }
-@media(prefers-reduced-motion:no-preference){
-  .company .logo{transition:transform .17s ease-out}
-  .company:hover .logo:not(.uber){transform:scale(1.045)}
-  .tableBox tbody {animation:tableIn .14s ease}
-  .company a:focus-visible{border-radius:12px}
-  dialog[open]{animation:tableIn .13s ease-out}
-  .logo.fallback{animation:tableIn .12s ease}
+.sourceRow label b {
+  font-weight: 530;
+  color: var(--ink);
 }
-@keyframes tableIn{from{opacity:.45;transform:translateY(2px)}}
+.sourceRow select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 23px 5px 9px;
+  color: var(--ink);
+  max-width: min(49vw, 270px);
+  text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 50%,
+    calc(100% - 9px) 50%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.sourceRow details {
+  position: relative;
+}
+.sourceRow details + details {
+  margin-left: auto;
+}
+.sourceRow summary {
+  gap: 4px;
+  cursor: pointer;
+  list-style: none;
+  padding: 4px;
+}
+.sourceRow summary:hover,
+.sourceRow details[open] summary,
+.evidence:hover,
+.sourceRow summary:focus-visible {
+  color: var(--accent);
+}
+.explain svg,
+.evidence svg {
+  width: 14px;
+  height: 14px;
+}
+.sourceRow details > div {
+  position: absolute;
+  z-index: 4;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px #1111;
+  top: calc(100% + 5px);
+  right: 0;
+  width: min(370px, 89vw);
+  max-height: 320px;
+  overflow: auto;
+  padding: 15px 18px;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.sourceRow .explain > div {
+  right: auto;
+  left: -135px;
+}
+.explain:not([open]) > div {
+  display: none;
+}
+.explain:focus-within > div,
+.explain:hover > div,
+.explain[open] > div {
+  display: block;
+}
+.sourceRow details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0;
+}
+.sourceRow details p b {
+  font-weight: 510;
+  white-space: nowrap;
+}
+.practiceLine {
+  gap: 7px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 11.5px;
+  line-height: 1.4;
+  margin-top: 4px;
+  font-weight: 420;
+}
+.practiceLine > span + span:before {
+  content: '·';
+  margin-right: 6px;
+}
+.practiceLine .stageTag {
+  color: var(--accent);
+}
+.evidence {
+  padding: 3px;
+  color: var(--dim);
+  border-radius: 5px;
+}
+.practiceDialog {
+  padding: 22px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+}
+.practiceDialog .sectionTitle {
+  margin: 0 0 20px;
+}
+.practiceDialog h2 {
+  line-height: 1.3;
+  max-width: 90%;
+  font-size: 20px;
+}
+.practiceDialog h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.practiceDialog p {
+  color: var(--sub);
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.practiceDialog .between {
+  gap: 12px;
+  justify-content: space-between;
+  line-height: 1.9;
+}
+.practiceDialog .between small {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.venue {
+  padding: 11px 0;
+  justify-content: space-between;
+  gap: 12px;
+  border-block-start: 1px solid var(--line);
+}
+.venue:hover {
+  color: var(--accent);
+}
+.venue b {
+  font-weight: 560;
+}
+.venue small {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+}
+td.title .titleLink {
+  font-weight: 550;
+  text-wrap: pretty;
+  word-break: break-word;
+}
+td.title .titleLink svg {
+  vertical-align: -1px;
+}
+.tableBox :is(td, th).score {
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+.tableBox td.score {
+  font-size: 13px;
+  font-weight: 510;
+}
+.tableBox td {
+  padding-block: 9px;
+}
+.tableBox td.topics {
+  width: 23%;
+}
+.tableBox .tags {
+  gap: 4px;
+}
+.tableBox .tags a,
+.tableBox .tags button {
+  border-radius: 5px;
+  font-size: 11.7px;
+  padding: 3px 7px;
+}
+.tableBox td.title {
+  width: 35%;
+}
+.tableBox td.actions .icon {
+  width: 31px;
+  height: 31px;
+}
+.tableBox tbody tr {
+  transition: background-color 0.12s;
+}
+.tableBox tr:hover .titleLink {
+  color: var(--accent);
+}
+.tableBox :is(.titleLink, .icon, .tags button, .check):focus-visible {
+  outline-offset: 2px;
+}
+.tableBox .practiceLine button:hover {
+  background: var(--soft);
+}
+.tableBox th {
+  font-weight: 550;
+}
+.tableBox th button {
+  gap: 5px;
+}
+.tableBox th button:has(svg) {
+  transition: color 0.15s;
+}
+.tableBox th button:hover {
+  color: var(--ink);
+}
+.tableBox th[aria-sort='descending'],
+.tableBox th[aria-sort='ascending'] {
+  color: var(--accent);
+}
+.toolbar {
+  margin-top: 18px;
+  gap: 8px;
+}
+.toolbar .btn select {
+  font-weight: 480;
+}
+.toolbar select:focus-visible,
+.sourceRow select:focus-visible {
+  outline: 2px solid var(--brand);
+}
+@media (min-width: 940px) {
+  .toolbar .input {
+    min-width: 212px;
+  }
+  .tableBox tr:focus-within {
+    background: var(--soft);
+  }
+}
+@media (max-width: 950px) {
+  .tableBox .tags a,
+  .tableBox .tags button {
+    font-size: 11px;
+  }
+  .sourceRow {
+    row-gap: 3px;
+  }
+}
+@media (max-width: 620px) {
+  .tableBox :is(td, th).title {
+    width: auto;
+  }
+  .tableBox td.topics {
+    width: auto;
+  }
+  .tableBox td {
+    padding: 0;
+  }
+  .tableBox .tags button,
+  .tableBox .tags a {
+    padding: 4px 7px;
+  }
+  .tableBox td.score {
+    font-size: 12px;
+  }
+  .tableBox td.score:before {
+    content: 'Frequency Score  ';
+  }
+  .tableBox th.score:before {
+    content: none;
+  }
+  .tableBox thead tr {
+    align-items: center;
+  }
+  .tableBox .tags .menu {
+    top: auto;
+  }
+  .tableBox .practiceLine {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .tableBox tr td.actions .icon {
+    height: 35px;
+  }
+  .sourceRow {
+    position: relative;
+    align-items: center;
+    font-size: 12px;
+    margin: 0 0 10px;
+  }
+  .sourceRow details {
+    position: static;
+  }
+  .sourceRow details > div {
+    left: 0;
+    right: 0;
+    width: 100%;
+    top: 100%;
+  }
+  .sourceRow summary {
+    padding: 5px 0;
+  }
+  .sourceRow label {
+    gap: 5px;
+  }
+  .sourceRow label select {
+    max-width: 43vw;
+  }
+  .sourceRow .explain summary {
+    padding: 9px 4px;
+  }
+  .practiceDialog {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company .logo {
+    transition: transform 0.17s ease-out;
+  }
+  .company:hover .logo:not(.uber) {
+    transform: scale(1.045);
+  }
+  .tableBox tbody {
+    animation: tableIn 0.14s ease;
+  }
+  .company a:focus-visible {
+    border-radius: 12px;
+  }
+  dialog[open] {
+    animation: tableIn 0.13s ease-out;
+  }
+  .logo.fallback {
+    animation: tableIn 0.12s ease;
+  }
+}
+@keyframes tableIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+}
 
-.explain summary{position:relative}
-.explain summary::marker{content:''}
-.explain:not([open]):is(:hover,:focus-within)::after{content:attr(data-info);position:absolute;bottom:calc(100% + 5px);right:0;background:var(--ink);color:var(--bg);font-size:12px;padding:12px 14px;line-height:1.55;width:min(335px,82vw);z-index:4;border-radius:8px;box-shadow:var(--shadow);pointer-events:none}
-.sourceRow .explain:not([open]):is(:hover,:focus-within)::after{left:-132px;right:auto}
-.sourceRow .explain:not([open])>div{display:none}
-@media(max-width:620px){.sourceRow .explain:not([open]):is(:hover,:focus-within)::after{left:0;bottom:100%}}
-.company .fallback{background:var(--mix-bg,var(--soft));color:var(--mix-text,var(--sub))}
-.company .brandRow h3{overflow-wrap:anywhere}
-.company:not(.list .company) .brandRow {align-items:center}
-.summary>span:last-child{white-space:nowrap}
-.topics button,.legend,.logo,.btn,.menu a,.picker {transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s}
-.skeleton div{background-size:200% 100%}
-@media (max-width:960px){.summary{row-gap:9px;flex-wrap:wrap}}
-@media(max-width:620px){
-.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.toolbar .input{grid-column:1/-1}
-.toolbar label,.toolbar .multi,.toolbar>.btn{min-width:0}
-.toolbar label.btn:has(select):last-child:nth-child(even){grid-column:span 2}
-.tableBox th.score {min-width:max-content}
-.results{flex-wrap:wrap;row-gap:9px}
+.explain summary {
+  position: relative;
 }
-@media(min-width:621px) and (max-width:1030px){
- .toolbar .input{flex-basis:100%}
- .tableBox td.topics{width:20%}
- .tableBox td.title{width:31%;min-width:183px}
- .tableBox td,.tableBox th{padding-inline:7px}
+.explain summary::marker {
+  content: '';
 }
-@media (min-width:1024px){
- .tableBox td.done,.tableBox th.done{padding-left:14px;width:60px}
- .tableBox td.title .titleLink{font-size:13.75px}
- .tableBox td.difficulty,.tableBox th.difficulty{width:109px}
- .tableBox td.actions,.tableBox th.actions{width:91px}
- .tableBox td.title,.tableBox th.title{min-width:230px}
- .tableBox td.score,.tableBox th.score{width:145px}
+.explain:not([open]):is(:hover, :focus-within)::after {
+  content: attr(data-info);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  padding: 12px 14px;
+  line-height: 1.55;
+  width: min(335px, 82vw);
+  z-index: 4;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.sourceRow .explain:not([open]):is(:hover, :focus-within)::after {
+  left: -132px;
+  right: auto;
+}
+.sourceRow .explain:not([open]) > div {
+  display: none;
+}
+@media (max-width: 620px) {
+  .sourceRow .explain:not([open]):is(:hover, :focus-within)::after {
+    left: 0;
+    bottom: 100%;
+  }
+}
+.company .fallback {
+  background: var(--mix-bg, var(--soft));
+  color: var(--mix-text, var(--sub));
+}
+.company .brandRow h3 {
+  overflow-wrap: anywhere;
+}
+.company:not(.list .company) .brandRow {
+  align-items: center;
+}
+.summary > span:last-child {
+  white-space: nowrap;
+}
+.topics button,
+.legend,
+.logo,
+.btn,
+.menu a,
+.picker {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.skeleton div {
+  background-size: 200% 100%;
+}
+@media (max-width: 960px) {
+  .summary {
+    row-gap: 9px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolbar .input {
+    grid-column: 1/-1;
+  }
+  .toolbar label,
+  .toolbar .multi,
+  .toolbar > .btn {
+    min-width: 0;
+  }
+  .toolbar label.btn:has(select):last-child:nth-child(even) {
+    grid-column: span 2;
+  }
+  .tableBox th.score {
+    min-width: max-content;
+  }
+  .results {
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+}
+@media (min-width: 621px) and (max-width: 1030px) {
+  .toolbar .input {
+    flex-basis: 100%;
+  }
+  .tableBox td.topics {
+    width: 20%;
+  }
+  .tableBox td.title {
+    width: 31%;
+    min-width: 183px;
+  }
+  .tableBox td,
+  .tableBox th {
+    padding-inline: 7px;
+  }
+}
+@media (min-width: 1024px) {
+  .tableBox td.done,
+  .tableBox th.done {
+    padding-left: 14px;
+    width: 60px;
+  }
+  .tableBox td.title .titleLink {
+    font-size: 13.75px;
+  }
+  .tableBox td.difficulty,
+  .tableBox th.difficulty {
+    width: 109px;
+  }
+  .tableBox td.actions,
+  .tableBox th.actions {
+    width: 91px;
+  }
+  .tableBox td.title,
+  .tableBox th.title {
+    min-width: 230px;
+  }
+  .tableBox td.score,
+  .tableBox th.score {
+    width: 145px;
+  }
 }
 
 /* Local dataset controls and directory refinements */
-.sourceRow .explain summary{width:23px;height:28px;padding:4px;display:flex;align-items:center;justify-content:center}
-.sourceRow details>summary:focus-visible{outline-offset:2px}
-.sourceRow select{padding-block:4px}
-.sourceRow details.explain[open]>div{left:-100px;right:auto}
-.sourceRow details[open] summary{color:var(--accent)}
-.sourceRow .explain:not([open]):is(:hover,:focus-within)::after{left:-96px}
-.sourceRow:has(details[open]) .explain:not([open])::after{content:none}
-.sourceDates{display:grid;gap:2px;margin:8px 0}
-.sourceDates .between{column-gap:9px}
-.sourceDates time,.sourceDates .between small{font-size:12px;white-space:nowrap}
-.directoryFocus{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-2px;font-size:12.5px}
-.directoryFocus button{color:var(--sub);border-radius:6px;background:var(--panel);border:1px solid var(--line);padding:5px 10px;font-weight:480}
-.directoryFocus button:hover{border-color:var(--dim)}
-.directoryFocus button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--brand) 32%,var(--line))}
-.directoryFocus small{margin-left:auto}
-.alphabet{margin-block:15px 20px}
-.brandRow h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.28;text-wrap:pretty}
-.company a .brandRow h3{letter-spacing:-.03em}
-.fallback{border:1px solid #00000005}
-.company .brandRow .logo{flex-shrink:0}
-.practiceDialog{max-height:76dvh;overflow:auto}
-.practiceDialog .venue{cursor:pointer}
-.venue span{display:flex;flex-direction:column;align-items:start}
-.between time{white-space:nowrap;font-size:12px}
-.skeleton{overflow:hidden}
-@media (max-width:620px){
-.sourceRow .explain[open]>div,.sourceRow .explain:not([open]):is(:hover,:focus-within)::after,.sourceRow details:last-child>div{left:0;right:auto;width:100%}
-.sourceRow details:last-child>div{margin-top:2px}
-.sourceRow label select{width:41vw;max-width:177px}
-.sourceRow{gap:4px}
-.sourceRow details>summary{font-size:11.5px}
-.sourceRow .explain:not([open]):is(:hover,:focus-within)::after{display:none}
-.toolbar .multi>.btn{width:100%}
-.directoryFocus{gap:5px}
-.directoryFocus button{font-size:11.5px;padding:6px}
-.directoryFocus small{margin-left:0;font-size:11.5px}
-.alphabet{margin-block:14px}
-.tableBox td.title{max-width:100%}
+.sourceRow .explain summary {
+  width: 23px;
+  height: 28px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-@media(max-width:380px){
- .sourceRow label select{max-width:39vw}
- .sourceRow details:last-child{width:auto}
+.sourceRow details > summary:focus-visible {
+  outline-offset: 2px;
+}
+.sourceRow select {
+  padding-block: 4px;
+}
+.sourceRow details.explain[open] > div {
+  left: -100px;
+  right: auto;
+}
+.sourceRow details[open] summary {
+  color: var(--accent);
+}
+.sourceRow .explain:not([open]):is(:hover, :focus-within)::after {
+  left: -96px;
+}
+.sourceRow:has(details[open]) .explain:not([open])::after {
+  content: none;
+}
+.sourceDates {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0;
+}
+.sourceDates .between {
+  column-gap: 9px;
+}
+.sourceDates time,
+.sourceDates .between small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.directoryFocus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: -2px;
+  font-size: 12.5px;
+}
+.directoryFocus button {
+  color: var(--sub);
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  font-weight: 480;
+}
+.directoryFocus button:hover {
+  border-color: var(--dim);
+}
+.directoryFocus button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--brand) 32%, var(--line));
+}
+.directoryFocus small {
+  margin-left: auto;
+}
+.alphabet {
+  margin-block: 15px 20px;
+}
+.brandRow h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+.company a .brandRow h3 {
+  letter-spacing: -0.03em;
+}
+.fallback {
+  border: 1px solid #00000005;
+}
+.company .brandRow .logo {
+  flex-shrink: 0;
+}
+.practiceDialog {
+  max-height: 76dvh;
+  overflow: auto;
+}
+.practiceDialog .venue {
+  cursor: pointer;
+}
+.venue span {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.between time {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.skeleton {
+  overflow: hidden;
+}
+@media (max-width: 620px) {
+  .sourceRow .explain[open] > div,
+  .sourceRow .explain:not([open]):is(:hover, :focus-within)::after,
+  .sourceRow details:last-child > div {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+  .sourceRow details:last-child > div {
+    margin-top: 2px;
+  }
+  .sourceRow label select {
+    width: 41vw;
+    max-width: 177px;
+  }
+  .sourceRow {
+    gap: 4px;
+  }
+  .sourceRow details > summary {
+    font-size: 11.5px;
+  }
+  .sourceRow .explain:not([open]):is(:hover, :focus-within)::after {
+    display: none;
+  }
+  .toolbar .multi > .btn {
+    width: 100%;
+  }
+  .directoryFocus {
+    gap: 5px;
+  }
+  .directoryFocus button {
+    font-size: 11.5px;
+    padding: 6px;
+  }
+  .directoryFocus small {
+    margin-left: 0;
+    font-size: 11.5px;
+  }
+  .alphabet {
+    margin-block: 14px;
+  }
+  .tableBox td.title {
+    max-width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .sourceRow label select {
+    max-width: 39vw;
+  }
+  .sourceRow details:last-child {
+    width: auto;
+  }
+}
+
+.practiceDialog .reportLink {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+}
+.reportLink span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--sub);
+  font-size: 12px;
+}
+.reportLink strong {
+  font-weight: 550;
+}
+.reportLink:hover strong {
+  color: var(--accent);
+}
+@media (max-width: 620px) {
+  .sourceRow details.explain[open] > div,
+  .sourceRow details[open] > div {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
 }

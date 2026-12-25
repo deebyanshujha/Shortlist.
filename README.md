@@ -13,14 +13,11 @@ Use Node 22.12+ with npm. The validated public JSON is included. From this direc
 
 ## Data coverage
 
-The public snapshot contains 3,977 unique questions, 486 companies and 10,418 distinct associations. 2,206 questions have a stated company and another 1,771 have catalog metadata only. Every association can be traced to a source. There are 7,715 scored company links and 3,853 historical links, with 1,150 present in both. After normalization 1,151 repeated associations were consolidated, including overlap within historical records. The 11,569 merged question rows include ordinary cross-company reuse.
+The public catalog contains 6,664 unique questions across 1,771 companies and 41,386 distinct company links. A total of 6,126 questions carry company evidence. The other 538 are existing catalog entries. The [coverage table](reports/coverage.csv) compares each company with V1. [Evidence totals](reports/quality.json) count distinct publications, mentions, variants and employer coverage.
 
-- **Company lists, 15 Dec 2025**. Aman Anand's CC0 CSV has at most 100 entries per company. Its internal IDs are not LeetCode's display IDs. Frequency is the dataset's numeric score. The data does not specify a rolling time window.
-- **Historical lists, May 2022**. MIT-licensed company occurrence counts from a community-maintained problem list. Old links and aliases were normalized. Ten misaligned records with text in the numeric field were rejected. Historical observations can outlive the original company name.
-- **Metadata, 28 Jun 2026**. Krishna Yadu’s MIT catalog supplies titles, slugs, difficulty, access flags and tags. Catalog metadata wins on conflicts. 43 conflicts were logged, including older problem names. 120 questions lack topic tags. 774 are marked paid-only by the snapshot.
-- **Public IDs, 24 Dec 2026**. The pinned Doocs directory listing supplies problem numbers. Only directory identifiers were matched, ignoring punctuation and spacing. The derived mapping is distributed under CC BY-SA 4.0. The association dates shown on company pages are independent of this identifier refresh.
+On company pages, Recommended prioritizes named problems in candidate accounts, then reported variants and progressively broader snapshot windows. Higher Frequency Score breaks ties within comparable groups. Most recent uses the candidate's post date. Report age uses calendar days from today, or six calendar months. List window refers to a fixed period in a published list. A company page offers only applicable choices. Use the information button on a row to check the company evidence and open practice versions.
 
-Check [the source registry](scripts/sources.json) for URLs, hashes, dates and pinned revisions, [credits](public/sources.txt) for licence notices, and [the run report](reports/ingest.json) for per-record exceptions. The score and historical count have different units. A missing value renders as a dash. Company filters use only recorded associations. No company popularity metric is tracked. The home page features eight commonly requested companies.
+The [source registry](scripts/sources.json) pins releases and dates. See [the selection rules](SOURCES.md), [V1 notices](public/sources.txt), [additional notices](public/v2-sources.txt), and [ingestion exceptions](reports/ingest.json). Progress backups still use version 1 and the original question and company keys.
 
 ## Rebuild or update
 
@@ -41,7 +38,7 @@ The pipeline normalizes slugs, public numbers, tags and company spellings. It ke
 Create a private directory beside scripts. Put only exports, bookmarks or links you are allowed to use there. Supply the supported fields in UTF-8. Importing is local and does not require TUF credentials. Use a text file containing one full link per line for a quick list. A Markdown link, CSV file, exported browser bookmark HTML or JSON array of objects or URLs also works. A JSON object with a questions array is supported. Export specific bookmarks so unrelated browsing links stay out of the catalog.
 
 ```powershell
-py scripts/ingest.py --import-file private/links.txt --company "Personal" --date 2026-12-24
+py scripts/ingest.py --import-file private/links.txt --company "Personal"
 py scripts/validate.py .cache/local-data
 ```
 
@@ -51,7 +48,7 @@ Supply the actual export date or omit it to show Undated. Repeat --import-file f
 title,url,difficulty,topics,company,frequency,recency
 ```
 
-CSV and JSON accept the fields above. The only mandatory value is an absolute HTTP(S) URL. JSON can use arrays of companies or topics. Separate multiple CSV companies or topics with a vertical bar. Use Easy, Medium or Hard. ID is optional. Frequency is a nonnegative source score. Supported recency observations are 30 days, 60 days, 90 days and 6 months. Include them only when explicitly reported. Markdown tables use the header order above. For bookmarks, Markdown links and plain links, optional metadata remains unknown. The default public snapshots have no verified rolling windows, so the period selector appears only on company lists with this data.
+CSV and JSON accept the fields above. Use an absolute HTTP(S) practice URL. JSON also accepts questions, problems, bookmarks, links or items arrays, or one record per line in JSONL. TUF+ URL, tufPlusUrl, tufUrl and tufLink are recognized. Use an explicit URL per record. A title match alone cannot establish that two exercises are identical. Topics and companies accept arrays or pipe-separated strings. Difficulty can be Easy, Medium or Hard. Frequency stays specific to the file. Supply a window only when documented by the source. Supported values are 30, 60, 90, 3 months and 6 months. Calendar months have their own labels.
 
 Reload the dev page after importing. Private output lives in .cache/local-data with reports in .cache/private-reports. The local Vite server serves this complete alternate index. Running the standard ingest command without import arguments switches back to the public snapshot and clears the generated local index. Source exports stay in private/. Progress is independent of each build. Keep the server on loopback for private material. Do not deploy the project root, private directory, caches, or local backups.
 

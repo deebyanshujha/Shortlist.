@@ -13,22 +13,48 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import Terrain from './Terrain'
-import { fmt, levels, companyMatches, path, popular, useLocal, type Company, type Shared } from './library'
+import {
+  fmt,
+  levels,
+  companyMatches,
+  path,
+  popular,
+  useLocal,
+  type Company,
+  type Shared,
+} from './library'
 
-const colors=[['#e2f2f4','#126376'],['#e5effe','#285695'],['#fbeadd','#a74820'],['#efece2','#806029'],['#e8f3e9','#297548']]
-function brand(code:string){
- const [bg,color]=colors[Array.from(code).reduce((n,ch)=>n+ch.charCodeAt(0),0)%colors.length]
- return {background:bg,color,letterSpacing:'-.04em'}
+const colors = [
+  ['#e2f2f4', '#126376'],
+  ['#e5effe', '#285695'],
+  ['#fbeadd', '#a74820'],
+  ['#efece2', '#806029'],
+  ['#e8f3e9', '#297548'],
+]
+function brand(code: string) {
+  const [bg, color] = colors[Array.from(code).reduce((n, ch) => n + ch.charCodeAt(0), 0) % colors.length]
+  return { background: bg, color, letterSpacing: '-.04em' }
 }
 export function Logo({ c }: { c: Company }) {
   return c.logo ? (
     <img
       alt=""
-      className={'logo ' + c.code} loading="lazy" decoding="async"
+      className={'logo ' + c.code}
+      loading="lazy"
+      decoding="async"
       src={import.meta.env.BASE_URL + 'logos/' + c.code + '.svg'}
     />
   ) : (
-    <span className="logo fallback" style={brand(c.code)}>{c.name.split(/\s+/).length===1?c.name.slice(0,2).toUpperCase():c.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase()}</span>
+    <span className="logo fallback" style={brand(c.code)}>
+      {c.name.split(/\s+/).length === 1
+        ? c.name.slice(0, 2).toUpperCase()
+        : c.name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((n) => n[0])
+            .join('')
+            .toUpperCase()}
+    </span>
   )
 }
 
@@ -193,20 +219,50 @@ export function Home({ shared, search }: { shared: Shared; search: () => void })
 }
 
 // Editorial shortcuts, independent of the employer associations.
-const india=new Set('tcs infosys wipro hcl techmahindra cognizant accenture ltimindtree capgemini dell flipkart swiggy meesho zepto zomato cred sharechat uber phonepe paytm google myntra payu delhivery nykaa ola olacabs zoho freshworks dream11 tatadigital razorpay blinkit cisco samsung sap groww makemytrip browserstack paytm microsoft interviewbit gojek slice tata1mg infosys wipro deloitte atlassian salesforce gfg geeksforgeeks nagarro'.split(' '))
-const startups=new Set('swiggy meesho zepto zomato cred groww blinkit dunzo urbancompany sharechat phonepe razorpay postman openai anthropic figma notion ramp stripe scaleai canva plaid rippling browserstack zeta acko arcesium makeMyTrip keen monozo dunzo zerodha fiverr snapdeal bytedance ola olacabs delhivery myntra figma fidelity'.toLowerCase().split(' ').filter(c=>!['fidelity','makemytrip','bytedance','arcesium','swiggy','zomato','delhivery','fiverr','myntra'].includes(c)))
+const india = new Set(
+  'tcs infosys wipro hcl techmahindra cognizant accenture ltimindtree capgemini dell flipkart swiggy meesho zepto zomato cred sharechat uber phonepe paytm google myntra payu delhivery nykaa ola olacabs zoho freshworks dream11 tatadigital razorpay blinkit cisco samsung sap groww makemytrip browserstack paytm microsoft interviewbit gojek slice tata1mg infosys wipro deloitte atlassian salesforce gfg geeksforgeeks nagarro'.split(
+    ' ',
+  ),
+)
+const startups = new Set(
+  'meesho zepto cred groww blinkit dunzo urbancompany sharechat phonepe razorpay postman openai anthropic figma notion ramp stripe scaleai canva plaid rippling browserstack zeta acko zerodha snapdeal ola olacabs keploy demandbase navi'.split(
+    ' ',
+  ),
+)
 export function Directory({ shared }: { shared: Shared }) {
   const { db, p } = shared
   const [view, setView] = useLocal('directory', { list: false, sort: 'name', favorites: false })
   const [query, setQuery] = useState('')
   const [letter, setLetter] = useState('')
   const [limit, setLimit] = useState(48)
-  const [focus,focusOn]=useState('')
+  const [focus, focusOn] = useState('')
   const data = db.companies.filter(
-    (c) => (!view.favorites || p.stars.includes(c.code)) && companyMatches(c, query) && (!focus || (focus==='OA practice' ? c.sources.includes('assessment') || c.hasOA : focus==='Internships'?c.internships:focus==='India picks'?india.has(c.code):startups.has(c.code))),
+    (c) =>
+      (!view.favorites || p.stars.includes(c.code)) &&
+      companyMatches(c, query) &&
+      (!focus ||
+        (focus === 'Online assessments'
+          ? c.hasOA
+          : focus === 'Campus'
+            ? c.campus
+            : focus === 'New grads'
+              ? c.grad
+              : focus === 'Internships'
+                ? c.internships
+                : focus === 'India picks'
+                  ? india.has(c.code)
+                  : startups.has(c.code))),
   )
-  const items = data.filter((c) => !letter || c.name[0].toUpperCase() === letter)
+  const items = data.filter(
+    (c) => !letter || (c.name.match(/[A-Za-z]/)?.[0] || '#').toUpperCase() === letter,
+  )
   if (view.sort === 'count') items.sort((a, b) => b.total - a.total)
+  else
+    items.sort((a, b) =>
+      a.name
+        .replace(/^[^a-z0-9]+/i, '')
+        .localeCompare(b.name.replace(/^[^a-z0-9]+/i, ''), 'en', { numeric: true, sensitivity: 'base' }),
+    )
   return (
     <div className="inner">
       <h1>
@@ -257,14 +313,35 @@ export function Directory({ shared }: { shared: Shared }) {
         </div>
       </div>
       <div className="directoryFocus">
-{["India picks","Startup picks","Internships","OA practice"].map(f=><button key={f} aria-pressed={f===focus} onClick={()=>{focusOn(f===focus?"":f);setLetter("");setLimit(48)}}>{f}</button>)}
-{(focus||query||letter||view.favorites)&&<small>{fmt(items.length)} matches</small>}
-</div>
-<div className="alphabet">
+        {[
+          'India picks',
+          'Startup picks',
+          'Internships',
+          'Campus',
+          'New grads',
+          'Online assessments',
+        ].map((f) => (
+          <button
+            key={f}
+            aria-pressed={f === focus}
+            onClick={() => {
+              focusOn(f === focus ? '' : f)
+              setLetter('')
+              setLimit(48)
+            }}
+          >
+            {f}
+          </button>
+        ))}
+        {(focus || query || letter || view.favorites) && <small>{fmt(items.length)} matches</small>}
+      </div>
+      <div className="alphabet">
         {['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l) => (
           <button
             key={l}
-            disabled={!!l && !data.some((c) => c.name[0].toUpperCase() === l)}
+            disabled={
+              !!l && !data.some((c) => (c.name.match(/[A-Za-z]/)?.[0] || '#').toUpperCase() === l)
+            }
             className={l === letter ? 'active' : ''}
             onClick={() => setLetter(l)}
           >
@@ -288,7 +365,8 @@ export function Directory({ shared }: { shared: Shared }) {
             onClick={() => {
               setLetter('')
               setQuery('')
-              focusOn('');setView({ ...view, favorites: false })
+              focusOn('')
+              setView({ ...view, favorites: false })
             }}
           >
             <X />

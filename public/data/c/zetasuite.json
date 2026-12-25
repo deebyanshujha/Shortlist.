@@ -1,1 +1,1 @@
-[{"q":2175,"scores":{"":100.0},"sources":["companies","history","snapshot","practice"],"count":1,"prior":100.0},{"q":620,"scores":{},"sources":["companies","practice"],"prior":66.8},{"q":120,"scores":{},"sources":["companies","practice"],"prior":66.8}]
+[{"q":2175,"scores":{"":100.0},"sources":["companies","history","snapshot"],"count":1,"prior":100.0},{"q":620,"scores":{},"sources":["companies"],"prior":66.8},{"q":120,"scores":{},"sources":["companies"],"prior":66.8}]

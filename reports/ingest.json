@@ -1,8 +1,8 @@
 {
   "stats": {
-    "companies": 1768,
-    "questions": 10384,
-    "associations": 41969,
+    "companies": 1771,
+    "questions": 6664,
+    "associations": 41386,
     "tagged": 6126
   },
   "counts": {
@@ -13,14 +13,14 @@
     "misaligned company and occurrence": 10,
     "metadata conflict": 43,
     "merged platform variants": 931,
-    "duplicate V2 evidence": 6695,
+    "duplicate V2 evidence": 6699,
     "Code360 missing practice slug": 1,
     "different scores in same list": 2,
     "historical title or slug mismatch": 10,
-    "unverified reference": 7,
     "merged practice URLs": 291,
     "grouped practice versions": 176,
-    "no topic tags": 339
+    "excluded unsourced catalog additions": 3720,
+    "no topic tags": 223
   },
   "issues": [
     [
@@ -522,41 +522,6 @@
       "legacy",
       1579,
       "historical title or slug mismatch"
-    ],
-    [
-      "assessment",
-      "Flipkart",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "HCL Technologies",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "Palo Alto Networks",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "Rubrik",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "Salesforce",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "Samsung RD",
-      "unverified reference"
-    ],
-    [
-      "assessment",
-      "Tower Research",
-      "unverified reference"
     ],
     [
       "output",
@@ -1160,166 +1125,6 @@
     ],
     [
       "output",
-      "check-ascii-palindromic",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "find-all-numbers-disappeared-in-an-array-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "longest-subarray-with-at-most-k-distinct-prime-factors",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "valid-k-unique-subarrays-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-bishop-moves-to-reach-target",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximum-valid-split-positions-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "lexicographically-largest-string-after-pair-transformations",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximum-valid-split-positions-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "count-integers-appearing-in-a-single-block",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "sum-of-decoded-numbers",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-operations-to-form-subset-sum-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-operations-to-form-subset-sum-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "count-rotations-with-exactly-k-equal-adjacent-pairs",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "count-good-cyclic-rotations",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "count-robot-groups",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-cost-path-with-at-most-k-turns",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "number-of-intersecting-interval-pairs-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "number-of-intersecting-interval-pairs-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximum-pulse-value-after-one-subarray-rotation",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "lexicographically-largest-power-array",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-queen-moves-to-reach-target",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "transform-array-using-pair-operations",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "longest-subarray-divisible-by-k-with-at-most-one-negation-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "longest-subarray-divisible-by-k-with-at-most-one-negation-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "rearrange-array-by-removing-distinct-values",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximum-equal-adjacent-pairs-after-at-most-one-replacement",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "longest-subarray-with-restricted-pair-sums",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximize-meeting-earnings-with-idle-gaps",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-rotations-to-dial-a-number-i",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "minimum-rotations-to-dial-a-number-ii",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "maximum-alternating-subarray-sum-with-one-deletion",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "count-good-strings",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:10019",
       "no topic tags"
     ],
@@ -1360,11 +1165,6 @@
     ],
     [
       "output",
-      "code360:10523",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:10719",
       "no topic tags"
     ],
@@ -1376,11 +1176,6 @@
     [
       "output",
       "code360:11114",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:11122",
       "no topic tags"
     ],
     [
@@ -1480,11 +1275,6 @@
     ],
     [
       "output",
-      "code360:15772",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:16455",
       "no topic tags"
     ],
@@ -1505,16 +1295,6 @@
     ],
     [
       "output",
-      "code360:215",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:227",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:23155",
       "no topic tags"
     ],
@@ -1526,31 +1306,6 @@
     [
       "output",
       "code360:23964",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:26304",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:2671",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:29249",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:29540",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:29950",
       "no topic tags"
     ],
     [
@@ -1575,17 +1330,7 @@
     ],
     [
       "output",
-      "code360:33681",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:38105",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:39068",
       "no topic tags"
     ],
     [
@@ -1640,27 +1385,12 @@
     ],
     [
       "output",
-      "code360:4879",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:4915",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:49585",
       "no topic tags"
     ],
     [
       "output",
       "code360:49586",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:5255",
       "no topic tags"
     ],
     [
@@ -1690,17 +1420,7 @@
     ],
     [
       "output",
-      "code360:7551",
-      "no topic tags"
-    ],
-    [
-      "output",
       "code360:7620",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "code360:8126",
       "no topic tags"
     ],
     [
@@ -1916,341 +1636,6 @@
     [
       "output",
       "code360:9947",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:700577",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:703723",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:703775",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:703863",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:705104",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:710047",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:710141",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:710145",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:710253",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:878016",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:878017",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:878590",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:884375",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:894766",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895009",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895038",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895039",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895041",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895062",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:895103",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:899289",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:903692",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:910145",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:910146",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:911998",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916059",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916060",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916061",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916062",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916063",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916064",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916065",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916066",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916067",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916069",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916071",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916072",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916073",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916074",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916075",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916076",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916077",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916085",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916087",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916089",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916090",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916091",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916583",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:916692",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930915",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930921",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930929",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930935",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930958",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930960",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930961",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930964",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930965",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930966",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930967",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930971",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930973",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930974",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930976",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930978",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930980",
-      "no topic tags"
-    ],
-    [
-      "output",
-      "geeksforgeeks:930981",
       "no topic tags"
     ]
   ]

@@ -131,18 +131,20 @@ class Bookmarks(HTMLParser):
 def supplied(path):
     text = path.read_text(encoding="utf-8-sig")
     ext = path.suffix.lower()
-    if ext in (".json",".jsonl"):
-        if ext==".jsonl":
+    if ext in (".json", ".jsonl"):
+        if ext == ".jsonl":
             return [json.loads(line) for line in text.splitlines() if line.strip()]
         data = json.loads(text)
-        if isinstance(data,dict):
-            for keyname in ("questions","problems","bookmarks","links","items"):
-                if isinstance(data.get(keyname),list):
+        if isinstance(data, dict):
+            for keyname in ("questions", "problems", "bookmarks", "links", "items"):
+                if isinstance(data.get(keyname), list):
                     return data[keyname]
             return [data]
-        return data if isinstance(data,list) else [data]
-    if ext in (".csv",".tsv"):
-        return list(csv.DictReader(io.StringIO(text),delimiter="\t" if ext==".tsv" else ","))
+        return data if isinstance(data, list) else [data]
+    if ext in (".csv", ".tsv"):
+        return list(
+            csv.DictReader(io.StringIO(text), delimiter="\t" if ext == ".tsv" else ",")
+        )
     if ext in (".html", ".htm"):
         parser = Bookmarks()
         parser.feed(text)
@@ -176,7 +178,8 @@ def supplied(path):
                 )
             )
         else:
-            result.append({"url": line.strip("-* ")})
+            urls = re.findall(r"https?://[^\s<>\"|]+", line)
+            result.extend({"url": u.rstrip(".,)")} for u in urls or [line.strip("-* ")])
     return result
 
 
@@ -202,10 +205,10 @@ class Library:
         self.report["records"] += 1
         if isinstance(record, str):
             record = {"url": record}
-        if isinstance(record,dict) and isinstance(record.get("question"),dict):
-            record={**record,**record["question"]}
-            record.pop("question",None)
-        if not isinstance(record,dict):
+        if isinstance(record, dict) and isinstance(record.get("question"), dict):
+            record = {**record, **record["question"]}
+            record.pop("question", None)
+        if not isinstance(record, dict):
             self.issue(src, row, "invalid record")
             return
         fields = {
@@ -218,16 +221,26 @@ class Library:
             return next((fields[k] for k in names if fields.get(k)), "")
 
         raw = get(
-            "tufplusurl","tufurl","tuflink","takeuforward","tuf","url","link","leetcodeurl","gfgurl","problemurl","practiceurl","leetcode",
+            "tufplusurl",
+            "tufurl",
+            "tuflink",
+            "takeuforward",
+            "tuf",
+            "url",
+            "link",
+            "leetcodeurl",
+            "gfgurl",
+            "problemurl",
+            "practiceurl",
+            "leetcode",
             "problemlink",
             "questionlink",
             "leetcodequestionlink",
             "href",
             "problemlinkurl",
-            "practiceurl",
             "questionurl",
-            "tuflink",
-            "tufurl","tufplusurl","takeuforward","tuf","practice","resourceurl",
+            "practice",
+            "resourceurl",
         )
         try:
             p = urlparse(raw)
@@ -253,17 +266,43 @@ class Library:
                 return
             slug = RENAMED.get(match[1], match[1])
         uid = slug if lc else raw.rstrip("/")
-        if lc and uid=="swap-salary":
-            uid="swap-sex-of-employees"
+        if lc and uid == "swap-salary":
+            uid = "swap-sex-of-employees"
         if not lc:
-            if p.hostname in ("takeuforward.org","www.takeuforward.org","takeuforward.com","www.takeuforward.com"):
-                from urllib.parse import parse_qsl,urlencode
-                pairs=[(k,v) for k,v in parse_qsl(p.query,keep_blank_values=True) if not k.lower().startswith(("utm_","fbclid","gclid"))]
-                if any(k.casefold() in {"token","session","authorization","auth","cookie","password","access_token","signature","apikey","key","auth_token"} for k,v in pairs):
-                    self.issue(src,row,"private credential in URL")
+            if p.hostname in (
+                "takeuforward.org",
+                "www.takeuforward.org",
+                "takeuforward.com",
+                "www.takeuforward.com",
+            ):
+                from urllib.parse import parse_qsl, urlencode
+
+                pairs = [
+                    (k, v)
+                    for k, v in parse_qsl(p.query, keep_blank_values=True)
+                    if not k.lower().startswith(("utm_", "fbclid", "gclid"))
+                ]
+                if any(
+                    k.casefold()
+                    in {
+                        "token",
+                        "session",
+                        "authorization",
+                        "auth",
+                        "cookie",
+                        "password",
+                        "access_token",
+                        "signature",
+                        "apikey",
+                        "key",
+                        "auth_token",
+                    }
+                    for k, v in pairs
+                ):
+                    self.issue(src, row, "private credential in URL")
                     return
-                uid=p._replace(query=urlencode(pairs)).geturl().rstrip("/")
-            uid=self.practice_links.get(uid,uid)
+                uid = p._replace(query=urlencode(pairs)).geturl().rstrip("/")
+            uid = self.practice_links.get(uid, uid)
         old = self.catalog.get(uid)
         title = (
             get(
@@ -278,8 +317,8 @@ class Library:
             or (old and old["title"])
             or slug.replace("-", " ").title()
         )
-        if not lc and title.startswith(("https://","http://")):
-            title=slug.replace("-", " ").title()
+        if not lc and title.startswith(("https://", "http://")):
+            title = slug.replace("-", " ").title()
         if not title or title.lower() in ("null", "nan", "none"):
             self.issue(src, row, "missing title")
             return
@@ -291,7 +330,13 @@ class Library:
         number = (
             get("id", "frontendid")
             if src == "metadata"
-            else (get("id", "problemid", "frontendid") if src in SOURCES or lc else "")
+            else (
+                get("id", "problemid", "frontendid")
+                if src in SOURCES
+                else get("leetcodeid")
+                if lc
+                else ""
+            )
         )
         if number and number in self.by_id and self.by_id[number] != uid:
             self.issue(src, row, "duplicate ID")
@@ -323,8 +368,14 @@ class Library:
             .removesuffix("days")
             .removesuffix("d")
         )
-        window = {"6months": "6m", "6month": "6m", "alltime": ""}.get(window, window)
-        if window not in ("", "30", "60", "90", "6m","3m"):
+        window = {
+            "3months": "3m",
+            "3month": "3m",
+            "6months": "6m",
+            "6month": "6m",
+            "alltime": "",
+        }.get(window, window)
+        if window not in ("", "30", "60", "90", "6m", "3m"):
             self.issue(src, row, "invalid window")
             window = None
         freq = get("frequency", "freq", "frequencyscore")
@@ -359,15 +410,15 @@ class Library:
             if src != "history":
                 old["topics"] = list(dict.fromkeys(old["topics"] + tags))
         else:
-            self.catalog[uid] = dict(
-                uid=uid,
-                id=number,
-                title=title,
-                difficulty=difficulty,
-                topics=list(dict.fromkeys(tags)),
-                url=f"https://leetcode.com/problems/{slug}/" if lc else raw,
-                paid=get("ispaidonly") == "True",
-            )
+            self.catalog[uid] = {
+                "uid": uid,
+                "id": number,
+                "title": title,
+                "difficulty": difficulty,
+                "topics": list(dict.fromkeys(tags)),
+                "url": f"https://leetcode.com/problems/{slug}/" if lc else raw,
+                "paid": get("ispaidonly") == "True",
+            }
         if number:
             self.by_id[number] = uid
         self.originals[uid].add(raw)
@@ -378,31 +429,36 @@ class Library:
             name = ALIASES.get(key(label), label.strip())
             if src not in SOURCES:
                 from employers import canonical
-                name=canonical(name)
+
+                name = canonical(name)
                 if not name:
-                    self.issue(src,row,"invalid company label")
+                    self.issue(src, row, "invalid company label")
                     continue
             code = key(name)
             self.names.setdefault(code, name)
             if self.names[code] != name:
                 self.issue(src, row, "company spelling normalized")
-            edge = self.links[code].setdefault(uid, dict(scores={}, sources=[]))
+            edge = self.links[code].setdefault(uid, {"scores": {}, "sources": []})
             if edge["sources"]:
                 self.report["merged associations"] += 1
             if src not in edge["sources"]:
                 edge["sources"].append(src)
-            if src not in SOURCES and window is not None and (window or score is not None):
-                private_scores=edge.setdefault("imports",{}).setdefault(src,{})
-                if window in private_scores and score!=private_scores[window]:
-                    self.issue(src,row,"conflicting import score")
+            if (
+                src not in SOURCES
+                and window is not None
+                and (window or score is not None)
+            ):
+                private_scores = edge.setdefault("imports", {}).setdefault(src, {})
+                if window in private_scores and score != private_scores[window]:
+                    self.issue(src, row, "conflicting import score")
                 else:
-                    private_scores[window]=score
+                    private_scores[window] = score
             elif window is not None and (window or score is not None):
                 if window in edge["scores"] and edge["scores"][window] != score:
                     self.issue(src, row, "conflicting frequency")
                 else:
                     edge["scores"][window] = score
-            if src=="history" and occurrences and occurrences > 0:
+            if src == "history" and occurrences and occurrences > 0:
                 edge["count"] = max(edge.get("count", 0), occurrences)
 
     def build(self):
@@ -420,7 +476,18 @@ class Library:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if target.exists() and target.read_bytes() == part.read_bytes():
                     continue
-                part.replace(target)
+                # A watcher may hold a transient read handle on Windows.
+                try:
+                    part.replace(target)
+                except PermissionError:
+                    # Windows watchers can permit writes while denying rename.
+                    previous = target.read_bytes() if target.is_file() else None
+                    try:
+                        shutil.copyfile(part, target)
+                    except OSError:
+                        if previous is not None and target.read_bytes() != previous:
+                            target.write_bytes(previous)
+                        raise
             for stale in (destination / "c").glob("*.json"):
                 if stale.stem not in self.names:
                     stale.unlink()
@@ -447,57 +514,79 @@ class Library:
             detail = []
             for uid, edge in edges.items():
                 inverse[index[uid]].append(len(companies))
+                if "practice" in edge and edge["practice"] == self.catalog[uid]["url"]:
+                    raise ValueError("Redundant platform link")
+                if any("Campus" in r["stage"] for r in edge.get("reports", [])):
+                    edge["campus"] = True
+                if any(
+                    re.search("New grad|Entry level", r["stage"])
+                    for r in edge.get("reports", [])
+                ):
+                    edge["grad"] = True
+                if edge.get("reports") or edge.get("report"):
+                    evidence = dict(edge, employer=code)
+                    questions[index[uid]].setdefault("evidence", []).append(evidence)
                 detail.append(dict(q=index[uid], **edge))
             if sum(counts.values()) != len(detail) or len(
                 {r["q"] for r in detail}
             ) != len(detail):
                 raise ValueError(code)
             companies.append(
-                dict(
-                    code=code,
-                    name=self.names[code],
-                    total=len(edges),
-                    internships=any(e.get('intern') for e in edges.values()),
-                    hasOA=any(e.get('oa') for e in edges.values()),
-                    logo=(PUBLIC / "logos" / (code + ".svg")).exists(),
-                    levels=[counts[d] for d in LEVELS],
-                    sources=sorted({s for e in edges.values() for s in e["sources"]}),
-                )
+                {
+                    "code": code,
+                    "name": self.names[code],
+                    "total": len(edges),
+                    "internships": any(e.get("intern") for e in edges.values()),
+                    "hasOA": any(e.get("oa") for e in edges.values()),
+                    "dated": sum(bool(e.get("latest")) for e in edges.values()),
+                    "grad": any(e.get("grad") for e in edges.values()),
+                    "campus": any(e.get("campus") for e in edges.values()),
+                    "logo": (PUBLIC / "logos" / (code + ".svg")).exists(),
+                    "levels": [counts[d] for d in LEVELS],
+                    "sources": sorted({s for e in edges.values() for s in e["sources"]}),
+                }
             )
             write(stage / "c" / (code + ".json"), detail)
         total = sum(map(len, inverse))
         if len(index) != len(questions) or sum(c["total"] for c in companies) != total:
             raise ValueError("Inconsistent totals")
         for question in questions:
-            if not question["id"] and question['url'].startswith("https://leetcode.com/problems/"):
+            if not question["id"] and question["url"].startswith(
+                "https://leetcode.com/problems/"
+            ):
                 self.issue("output", question["uid"], "missing problem ID")
             if not question["topics"]:
                 self.issue("output", question["uid"], "no topic tags")
         for code in self.names:
             if key(self.names[code]) != code:
                 raise ValueError("Inconsistent company key " + code)
-        stats = dict(
-            companies=len(companies),
-            questions=len(questions),
-            associations=total,
-            tagged=sum(bool(c) for c in inverse),
-        )
+        stats = {
+            "companies": len(companies),
+            "questions": len(questions),
+            "associations": total,
+            "tagged": sum(bool(c) for c in inverse),
+        }
         for q in questions:
-            q["origins"]=sorted(self.origins[q["uid"]])
-        write(stage/"questions.json",questions)
+            q["origins"] = sorted(self.origins[q["uid"]])
+        write(stage / "questions.json", questions)
         write(stage / "associations.json", inverse)
         write(
             stage / "index.json",
-            dict(
-                companies=companies,
-                total=len(ids),
-                sources={k: v["date"] for k, v in SOURCES.items()} | dict(self.private),
-            ),
+            {
+                "companies": companies,
+                "total": len(ids),
+                "sources": {
+                    k: v["date"]
+                    for k, v in SOURCES.items()
+                    if k not in ("practice", "assessment")
+                }
+                | dict(self.private),
+            },
         )
         reports = CACHE / "private-reports" if self.private else ROOT / "reports"
         write(
             reports / "ingest.json",
-            dict(stats=stats, counts=self.report, issues=self.issues),
+            {"stats": stats, "counts": self.report, "issues": self.issues},
             True,
         )
         write(
@@ -542,11 +631,12 @@ def main():
             continue
         library.add(r, "history", i)
     from expand import expand
+
     expand(library, source, RENAMED)
     if args.import_file:
-        for uid,q in library.catalog.items():
-            for link in [q,*q.get("versions",[])]:
-                library.practice_links[link["url"].rstrip("/")]=uid
+        for uid, q in library.catalog.items():
+            for link in [q, *q.get("versions", [])]:
+                library.practice_links[link["url"].rstrip("/")] = uid
     for path in args.import_file:
         if path.resolve().is_relative_to(PUBLIC):
             parser.error("Keep local imports outside public/")
