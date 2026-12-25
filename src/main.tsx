@@ -314,11 +314,11 @@ function Preferences({
         Report age uses publication dates. List windows end at the dataset snapshot. A company tag alone
         gives no interview date.
       </p>
-      <a className="link" href="./v2-sources.txt" target="_blank" rel="noreferrer">
+      <a className="link" href={import.meta.env.BASE_URL + 'v2-sources.txt'} target="_blank" rel="noreferrer">
         <Database />
         V2 sources and licences <ArrowUpRight />
       </a>
-      <a className="link" href="./sources.txt" target="_blank">
+      <a className="link" href={import.meta.env.BASE_URL + 'sources.txt'} target="_blank">
         <Database />
         Sources and licences <ArrowUpRight />
       </a>
@@ -401,7 +401,7 @@ function App({ db }: { db: Index }) {
       <header>
         <div className="wrap top">
           <a className="wordmark" href="#/">
-            <img src="./mark.svg" alt="" />
+            <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
             Shortlist
           </a>
           <nav>

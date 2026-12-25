@@ -34,7 +34,8 @@ export default defineConfig({
       },
     },
   ],
-  base: './',
+  // Pages sets the project prefix during its build. Keep local imports at /data/.
+  base: process.env.PAGES_BASE || './',
   optimizeDeps: { include: ['@tanstack/react-table', 'minisearch'] },
   server: {
     fs: {

@@ -979,7 +979,7 @@ footer button:hover {
 .loader {
   width: 34px;
   height: 30px;
-  background: url(../public/mark.svg) center/contain no-repeat;
+  background: url('/mark.svg') center/contain no-repeat;
   position: absolute;
   inset: 0;
   margin: auto;
